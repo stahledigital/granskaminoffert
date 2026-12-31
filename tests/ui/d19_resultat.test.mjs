@@ -24,8 +24,7 @@ async function open(result, { role = "mottagare", width = 390, mobile = false, r
   await page.route("**/review", (r) => { if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: CORS }); reviews.push(1); return r.fulfill({ status: 200, headers: { ...CORS, "content-type": "application/json" }, body: JSON.stringify(result) }); });
   await page.route("**/event", (r) => { if (r.request().method() !== "OPTIONS") { try { events.push(r.request().postDataJSON()); } catch {} } return r.fulfill({ status: 204, headers: CORS }); });
   await page.route(/cloudflareinsights/, (r) => r.abort());
-  await page.goto(h.base + "/#gratis"); await page.waitForSelector("#pathsel", { state: "attached" }); await page.waitForTimeout(250);
-  if (role === "hantverkare") await page.click(".pathcard[data-path=hantverkare]");
+  await page.goto(h.base + "/#gratis"); await page.waitForSelector("#drop", { state: "attached" }); await page.waitForTimeout(250);
   await page.click("#paste"); await page.fill("#txt", "Offert 42 820 kr"); await page.click("#run");
   await page.waitForSelector(".gmo-card");
   if (media) await page.emulateMedia({ media });
@@ -53,7 +52,7 @@ for (const c of FX.cases) {
   });
 }
 
-for (const role of ["mottagare", "hantverkare"]) {
+for (const role of ["mottagare"]) {
   for (const id of ["S01", "S03", "S05"]) {
     test(`STATUS-03 ${id} (${role}): export enligt målfacit – neutral rubrik/förbehåll, ej_bedombar en gång i unsure`, async () => {
       const c = FX.cases.find((x) => x.id.startsWith(id)); const tg = FX.exportTarget[c.id];
@@ -91,7 +90,7 @@ test("SHARE-01: tom modellfrågelista men ROT-fel och AI-osäkerhet ger säkra m
 
 test("SHARE-02: fullt lugn rapport utan relevanta frågor – ingen tom Skicka-knapp, ingen hälsning, ingen falsk godkännandeförklaring", async () => {
   const c = clone(FX.cases.find((x) => x.id.startsWith("S02")).input); c.questions = []; c.clarify = [];
-  for (const role of ["mottagare", "hantverkare"]) {
+  for (const role of ["mottagare"]) {
     const { page, ctx } = await open(clone(c), { role, mobile: true });
     assert.equal(await page.$("#sendmail"), null); assert.equal(await page.$("#sendsms"), null); assert.equal(await page.$("#copymsg"), null);
     const t = await page.textContent("#msgempty");

@@ -54,18 +54,19 @@ for (const [path, kind] of [["/jamfor/", "compare"], ["/forkontroll/", "check"]]
   });
 }
 
-test("router: valt uppgiftsbyte ger historik, rätt document.title och fokus på rubriken; tillbaka återställer; view_return mäts", async () => {
+test("router: valt uppgiftsbyte med utkast ger historik, rätt document.title och fokus på rubriken; tillbaka återställer; task_change mäts", async () => {
   const h = await startHarness({ vars: {} }); const { ctx, page, errors, events } = await openPage(h, "/");
   try {
-    await page.waitForSelector("[data-task-card=compare]");
-    assert.equal(await page.getAttribute("#app", "data-task"), "none");
+    await page.waitForSelector('#gmo-tabs [data-tab="compare"]');
+    assert.equal(await page.getAttribute("#app", "data-task"), "free");
+    await page.click("#paste"); await page.fill("#txt", "Pågående utkast 12 000 kr");
     const t0 = await page.title();
-    await page.click("[data-task-card=compare]");
+    await page.click('#gmo-tabs [data-tab="compare"]');
     await page.waitForFunction(() => document.getElementById("app").getAttribute("data-task") === "compare");
     assert.match(new URL(page.url()).pathname, /\/jamfor\/$/);
     const t1 = await page.title(); assert.notEqual(t1, t0);
     assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), "task-heading");
-    await page.goBack(); await page.waitForFunction(() => document.getElementById("app").getAttribute("data-task") === "none");
+    await page.goBack(); await page.waitForFunction(() => document.getElementById("app").getAttribute("data-task") === "free");
     assert.equal(await page.title(), t0);
     await page.goForward(); await page.waitForFunction(() => document.getElementById("app").getAttribute("data-task") === "compare");
     await page.waitForTimeout(200);

@@ -231,18 +231,18 @@ test("R1 punkt 9 (UI): consentChanged ⇒ rätt check-order bevaras, ny aktiv ru
   } finally { await ctx.close(); await h.close(); }
 });
 
-test("R1 punkt 8 (UI): startsidan visar kort förkontrollserbjudande 49 kr bara för hantverkare-spåret när tjänsten är öppen; länk till /forkontroll/; ingen Premiumbranding", async () => {
+test("R1 punkt 8 (UI): startsidan renodlad utan rollväxlare; länk till /forkontroll/ finns sakligt i botten utan Premiumbranding", async () => {
   const h = await startHarness({ vars: {} });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "sv-SE" }); const page = await ctx.newPage(); const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   try {
     await page.route("**/compare/config", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(CFG2("C".repeat(64))) }));
     await page.goto(h.base + "/#gratis"); await page.waitForTimeout(500);
-    assert.equal(await page.locator("#fkoffer").isVisible(), false, "dolt för mottagare-spåret");
-    await page.click('[data-path="hantverkare"]'); await page.waitForSelector("#fkoffer:not([hidden])");
-    const t = (await page.locator("#fkoffer").innerText()).replace(/\s+/g, " "); assert.match(t, /49 kr inkl\. moms/); assert.match(t, /Ingen prenumeration/); assert.ok(!/premium|pro\b/i.test(t));
-    assert.equal(await page.locator("#fko-go").getAttribute("href"), "/forkontroll/"); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
-    await page.unroute("**/compare/config"); await page.route("**/compare/config", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, enabled: false, accepting: false, check: { available: false } }) }));
-    await page.reload(); await page.waitForTimeout(400); await page.click('[data-path="hantverkare"]'); assert.equal(await page.locator("#fkoffer").isVisible(), false, "stängd tjänst ⇒ inget erbjudande");
+    assert.equal(await page.locator("#fkoffer").count(), 0, "rollväxlar-kortet är pensionerat");
+    const note = page.locator(".mr-note");
+    const t = (await note.innerText()).replace(/\s+/g, " ");
+    assert.match(t, /49 kr/); assert.ok(!/premium|pro\b/i.test(t));
+    assert.equal(await note.locator('a[href="/forkontroll/"]').count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
     assert.deepEqual(errors, []);
   } finally { await ctx.close(); await h.close(); }
 });

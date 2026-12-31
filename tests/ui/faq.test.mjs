@@ -89,10 +89,9 @@ test('App: FAQ is reachable from every entry without replacing entered offer tex
     const { ctx, errors } = await context({ viewport: { width: 390, height: 844 } });
     try {
       const page = await ctx.newPage(); await page.goto(base + route);
-      const link = page.getByRole('navigation', { name: 'Hjälp med tjänsten' }).getByRole('link', { name: /Frågor, svar och filmer/ });
+      const link = page.getByRole('navigation', { name: 'Huvudmeny' }).getByRole('link', { name: 'Frågor' });
       assert.equal(await link.getAttribute('target'), '_blank');
       if (route === '/') {
-        await page.getByRole('link', { name: /Granska en offert/ }).first().click();
         await page.locator('#paste').click(); await page.locator('#txt').fill('Fiktiv offert som ska vara kvar');
       }
       const [help] = await Promise.all([page.waitForEvent('popup'), link.click()]);
@@ -108,10 +107,10 @@ test('Homepage explains the offer review and links to its sources without JavaSc
   try {
     const page = await ctx.newPage();
     await page.goto(base + '/');
-    const about = page.getByRole('region', { name: 'Så granskar du en hantverkaroffert' });
-    assert.match(await about.innerText({ timeout: 3000 }), /Påhittat exempel/);
+    const about = page.locator('section.gmo-editorial');
+    assert.match(await about.innerText({ timeout: 3000 }), /Det som faktiskt kontrolleras i din offert/);
     assert.equal(await about.getByRole('link', { name: 'Så granskar vi priser' }).getAttribute('href'), '/sa-granskar-vi-priser/');
-    assert.equal(await about.getByRole('link', { name: 'Frågor och instruktionsfilmer' }).getAttribute('href'), '/faq/');
+    assert.equal(await page.locator('footer.gmo-footer a[href="/faq/"]').count(), 1);
     const schema = await page.locator('script[type="application/ld+json"]').allTextContents();
     assert.equal(schema.length, 1);
     assert.equal(JSON.parse(schema[0])['@graph'].filter(node => node['@type'] === 'WebApplication').length, 1);

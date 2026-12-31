@@ -78,7 +78,7 @@ async function newPage(viewport = { width: 390, height: 844 }, mock = {}) {
   // Playwright slår på filväljar-avlyssning asynkront: utan lyssnare + liten väntan kan det första Enter-trycket
   // komma före avlyssningen (testartefakt, påvisad i 12 körningar utan lyssnare: 6 missar; med lyssnare: 0).
   page.on("filechooser", () => {});
-  await page.waitForSelector("#pathsel", { state: "attached" });
+  await page.waitForSelector("#drop", { state: "attached" });
   await page.waitForTimeout(300);
   return { page, context, events, reviews, landings };
 }
@@ -99,11 +99,11 @@ test("tangentbord: Välj fil och Ta foto är knappar som öppnar filväljaren me
     await chooser.setFiles([]);
     await page.waitForTimeout(250); // headless Chromium behöver landa förra väljaren innan nästa öppnas
   }
-  // fokusordning: rollknappar -> Välj fil nås med Tab utan att passera dolda inputs
-  await page.focus(".pathcard[data-path=hantverkare]");
-  const order = [];
-  for (let i = 0; i < 4; i++) { await page.keyboard.press("Tab"); order.push(await page.evaluate(() => document.activeElement.id || document.activeElement.className)); }
-  assert.ok(order.includes("pickfile") && order.includes("pickcam"), order.join(","));
+  // fokusordning: Välj fil -> Ta foto -> Klistra in nås med Tab utan att passera dolda inputs
+  await page.focus("#pickfile");
+  const order = ["pickfile"];
+  for (let i = 0; i < 3; i++) { await page.keyboard.press("Tab"); order.push(await page.evaluate(() => document.activeElement.id || document.activeElement.className)); }
+  assert.ok(order.includes("pickfile") && order.includes("pickcam") && order.includes("paste"), order.join(","));
   assert.ok(!order.includes("file") && !order.includes("cam"));
   await context.close();
 });
@@ -128,23 +128,9 @@ test("tangentbord: vald PDF och textfil visas och går att granska", async () =>
   await context.close();
 });
 
-test("rollval: knappar med aria-pressed som följer valet, nåbara och styrbara med tangentbord", async () => {
+test("synligt fokus på knappar i uppladdningsytan", async () => {
   const { page, context } = await newPage();
-  const pressed = () => page.$$eval(".pathcard", (els) => els.map((e) => e.getAttribute("aria-pressed")));
-  assert.deepEqual(await pressed(), ["true", "false"]);
-  await page.focus(".pathcard[data-path=hantverkare]");
-  await page.keyboard.press("Space");
-  assert.deepEqual(await pressed(), ["false", "true"]);
-  await page.focus(".pathcard[data-path=mottagare]");
-  await page.keyboard.press("Enter");
-  assert.deepEqual(await pressed(), ["true", "false"]);
-  assert.equal(await page.getAttribute("#pathsel", "role"), "group");
-  await context.close();
-});
-
-test("synligt fokus på knappar, rollval och sammanfattningsrubriker", async () => {
-  const { page, context } = await newPage();
-  for (const sel of ["#pickfile", "#pickcam", ".pathcard[data-path=hantverkare]", "#paste", "#demo"]) {
+  for (const sel of ["#pickfile", "#pickcam", "#paste", "#demo"]) {
     await page.keyboard.press("Tab"); // säkerställer tangentbordsläge för :focus-visible
     await page.focus(sel);
     await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Tab");
@@ -207,37 +193,32 @@ test("sammanfattning: inget grönt utan genomförd relevant kontroll", async () 
   assert.doesNotMatch(t, /kontrollerad och stämmer/);
 });
 
-for (const role of ["mottagare", "hantverkare"]) {
-  test(`export (${role}): full kopia bär alla fynd med neutral sifferrubrik; meddelandet är det som visas och skickas`, async () => {
-    const { page, context } = await newPage({ width: 390, height: 844 });
-    await page.click(`.pathcard[data-path=${role}]`);
-    await runWithText(page);
-    const mail = decodeURIComponent((await page.getAttribute("#sendmail", "href")).split("body=")[1]);
-    await page.click("#copybtn");
-    await page.waitForFunction(() => document.getElementById("copybtn").textContent === "Kopierat!");
-    const clip = await page.evaluate(() => navigator.clipboard.readText());
-    // Full kopia: alla fynd, med AI-sifferfynd under neutral rubrik + förbehåll direkt före fynden (STATUS-03)
-    assert.doesNotMatch(clip, /Räknefel och motsägelser/);
-    assert.match(clip, /Sifferuppgifter att kontrollera mot originalet:\nAI-avläsningen visar möjliga avvikelser\. Jämför uppgifterna med originalofferten; detta är inte konstaterade fel\.\n– Summan stämmer inte: Raderna summerar till 42 820 kr men totalen är 45 000 kr\./);
-    for (const m of [/Prisregler som inte stämmer:\n– ROT-belopp: ROT-avdraget 9 000 kr/, /Prisfrågor:\n– Pristyp/, /Går inte att bedöma:\n– Avläsningen/, /Startdatum/, /Räknekontrollens anteckning: Kontrollerade timmar × timpris\./]) assert.match(clip, m);
-    if (role === "mottagare") assert.match(clip, /Vilket startdatum gäller\?/); else assert.match(clip, /Punkter att förtydliga/);
-    // Meddelandet: samma text som förhandsvisas i blocket; hälsning bara till mottagaren, aldrig till en själv
-    const items = await page.$$eval("#msgblock li", (l) => l.map((x) => x.textContent));
-    assert.ok(items.length >= 3);
-    for (const t of items) assert.ok(mail.includes(t), "förhandsvisad rad följer med: " + t);
-    assert.match(mail, /ROT-belopp: ROT-avdraget 9 000 kr stämmer inte/);
-    assert.match(mail, /inte konstaterade fel/);
-    assert.doesNotMatch(mail, /Räknefel och motsägelser/);
-    if (role === "mottagare") { assert.match(mail, /^Hej! Jag har några frågor om offerten innan jag skriver på:/); assert.match(mail, /Vilket startdatum gäller\?/); assert.equal((await page.textContent("#sendmail")).trim(), "Skicka frågorna"); }
-    else { assert.match(mail, /^Punkter att åtgärda innan offerten skickas:/); assert.doesNotMatch(mail, /Hej!/); assert.match(mail, /Startdatum: Inget startdatum anges\./); assert.equal((await page.textContent("#copymsg")).trim(), "Kopiera punkterna"); }
-    // skärmen visar samma fynd
-    const screen = await page.textContent("#res");
-    for (const must of ["Summan stämmer inte", "ROT-belopp", "Pristyp", "Avläsningen"]) assert.ok(screen.includes(must), must);
-    // SMS finns bara i mobilläge
-    assert.equal(await page.$("#sendsms") !== null, await page.evaluate(() => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 900)));
-    await context.close();
-  });
-}
+test("export (mottagare): full kopia bär alla fynd med neutral sifferrubrik; kundmejlet är rent utan reklamsignatur", async () => {
+  const { page, context } = await newPage({ width: 390, height: 844 });
+  await runWithText(page);
+  const mail = decodeURIComponent((await page.getAttribute("#sendmail", "href")).split("body=")[1]);
+  await page.click("#copybtn");
+  await page.waitForFunction(() => document.getElementById("copybtn").textContent === "Kopierat!");
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  assert.doesNotMatch(clip, /Räknefel och motsägelser/);
+  assert.match(clip, /Sifferuppgifter att kontrollera mot originalet:\nAI-avläsningen visar möjliga avvikelser\. Jämför uppgifterna med originalofferten; detta är inte konstaterade fel\.\n– Summan stämmer inte: Raderna summerar till 42 820 kr men totalen är 45 000 kr\./);
+  for (const m of [/Prisregler som inte stämmer:\n– ROT-belopp: ROT-avdraget 9 000 kr/, /Prisfrågor:\n– Pristyp/, /Går inte att bedöma:\n– Avläsningen/, /Startdatum/, /Räknekontrollens anteckning: Kontrollerade timmar × timpris\./]) assert.match(clip, m);
+  assert.match(clip, /Vilket startdatum gäller\?/);
+  const items = await page.$$eval("#msgblock li", (l) => l.map((x) => x.textContent));
+  assert.ok(items.length >= 3);
+  for (const t of items) assert.ok(mail.includes(t), "förhandsvisad rad följer med: " + t);
+  assert.match(mail, /ROT-belopp: ROT-avdraget 9 000 kr stämmer inte/);
+  assert.match(mail, /inte konstaterade fel/);
+  assert.doesNotMatch(mail, /Räknefel och motsägelser/);
+  assert.doesNotMatch(mail, /Granskat med granskaminoffert\.se/);
+  assert.match(mail, /^Hej! Tack för offerten\. Innan jag bestämmer mig behöver jag svar på några frågor:/);
+  assert.match(mail, /Vilket startdatum gäller\?/);
+  assert.equal((await page.textContent("#sendmail")).trim(), "Öppna i mejlprogram");
+  const screen = await page.textContent("#res");
+  for (const must of ["Summan stämmer inte", "ROT-belopp", "Pristyp", "Avläsningen"]) assert.ok(screen.includes(must), must);
+  assert.equal(await page.$("#sendsms") !== null, await page.evaluate(() => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 900)));
+  await context.close();
+});
 
 test("F8/N18: bara formalia kontrollerat → inget positivt 'offerten verkar besvara'-besked, varken i listor eller sammanfattning", async () => {
   const r = clone(RESULT);
@@ -259,21 +240,19 @@ test("export: Kopiera ger hela texten; e-post förkortas uttryckligen med synlig
   r.clarify = Array.from({ length: 40 }, (_, i) => ({ key: `Punkt ${i + 1}`, text: "En ganska lång beskrivning av något som saknas i offerten och behöver förtydligas." }));
   r.priceReport.cannotAssess.push({ title: "SISTA_RADEN", text: "Sista osäkerheten.", source: "" });
   const { page, context } = await newPage({ width: 390, height: 844 }, { review: { status: 200, body: r } });
-  await page.click(".pathcard[data-path=hantverkare]");
   await runWithText(page);
   const n = (await page.$$eval("#msgblock ol li", (l) => l.length));
   assert.ok(n > 40);
-  assert.match(await page.textContent("#msgcount"), new RegExp(`Alla ${n} punkter följer med`));
+  assert.match(await page.textContent("#msgcount"), new RegExp(`Alla ${n} frågor följer med`));
   const mail = decodeURIComponent((await page.getAttribute("#sendmail", "href")).split("body=")[1]);
   assert.ok(encodeURIComponent(mail).length <= 1900 + 50);
-  const m = mail.match(/\(Kortversion: (\d+) av (\d+) punkter ingår\.\)/);
+  const m = mail.match(/\(Kortversion: (\d+) av (\d+) frågor ingår\.\)/);
   assert.ok(m, "förkortningen står i texten");
   assert.equal(Number(m[2]), n);
   assert.equal(await page.isVisible("#shortnote"), true);
   const shown = await page.textContent("#shortnote pre");
-  assert.ok(shown.includes(mail.split("\n\nGranskat med")[0]), "kortversionen som visas är exakt den som öppnas");
-  assert.match(await page.textContent("#shortnote"), /bara de första \d+ av \d+ punkter följer med/);
-  // fullt meddelande och hel rapport går alltid att kopiera
+  assert.ok(shown.includes(mail), "kortversionen som visas är exakt den som öppnas");
+  assert.match(await page.textContent("#shortnote"), /bara de första \d+ av \d+ frågor följer med/);
   await page.click("#copymsg");
   await page.waitForFunction(() => document.getElementById("copymsg").textContent === "Kopierat!");
   const full = await page.evaluate(() => navigator.clipboard.readText());
@@ -284,7 +263,7 @@ test("export: Kopiera ger hela texten; e-post förkortas uttryckligen med synlig
   assert.doesNotMatch(clip, /Kortversion/);
   assert.match(clip, /Punkt 40/);
   assert.match(clip, /SISTA_RADEN/);
-  assert.match(mail, /Granskat med granskaminoffert\.se/);
+  assert.match(clip, /Granskat med granskaminoffert\.se/);
   await context.close();
 });
 
@@ -295,7 +274,6 @@ test("layout: ingen sidoscroll vid 390 px och bred skärm, även med långa obru
   for (const [name, vp] of [["390", { width: 390, height: 844 }], ["1280", { width: 1280, height: 800 }]]) {
     const { page, context } = await newPage(vp, { review: { status: 200, body: r } });
     assert.ok(await noHScroll(page), `startsida ${name}`);
-    await page.click(".pathcard[data-path=hantverkare]");
     await runWithText(page);
     assert.ok(await noHScroll(page), `resultat ${name}`);
     await page.screenshot({ path: join(EVIDENCE, `resultat-${name}.png`), fullPage: true });
@@ -310,33 +288,28 @@ test("datainformation vid uppladdning: kort, länkad till hela texten, utan nya 
   const t = await page.textContent("#privinfo");
   assert.match(t, /Anthropic/);
   assert.match(t, /24 timmar/);
-  assert.match(t, /dölj gärna personnummer, namn och adress/i);
+  assert.match(t, /30 dagar/);
   assert.doesNotMatch(t, /GDPR|ingen lagring|avtal|godkänd/i);
   assert.equal(await page.$eval("#om", (d) => d.open), false);
   await page.click("#privlink");
   assert.equal(await page.$eval("#om", (d) => d.open), true);
-  assert.match(await page.textContent("#om"), /Anthropic behåller in- och utdata/);
+  assert.match(await page.textContent("#om"), /Anthropic behåller normalt in- och utdata/);
   await context.close();
 });
 
-test("mätning: rapport_klar, export och kontakt-CTA skickas som räknare; exempel och fritext skickas inte", async () => {
+test("mätning: rapport_klar och export skickas som räknare; exempel och fritext skickas inte", async () => {
   const { page, context, events } = await newPage();
   await page.click("#demo");
   await page.waitForSelector("#res.on");
   await page.click("#copybtn");
   assert.deepEqual(events, [], "exempeloffert ska inte skicka några händelser");
   await page.reload();
-  await page.click(".pathcard[data-path=hantverkare]");
   await runWithText(page);
   await page.click("#copybtn");
-  await page.click("[data-cta=hemsida]", { modifiers: [], noWaitAfter: true, trial: true }).catch(() => {});
-  await page.evaluate(() => document.querySelector("[data-cta=hemsida]").addEventListener("click", (e) => e.preventDefault(), { once: true }));
-  await page.click("[data-cta=hemsida]");
   await page.waitForTimeout(300);
   const kinds = events.map((e) => `${e.type}:${e.event || e.channel}`);
-  assert.deepEqual(kinds, ["client:rapport_klar", "share:copy", "client:kontakt_cta"]);
-  assert.ok(events.every((e) => e.role === "hantverkare"));
-  assert.equal(events[2].detail, "hemsida");
+  assert.deepEqual(kinds, ["client:rapport_klar", "share:copy"]);
+  assert.ok(events.every((e) => e.role === "mottagare"));
   const flat = JSON.stringify(events);
   assert.doesNotMatch(flat, /Offert 42|42 820|ROT-avdraget/);
   await context.close();
@@ -540,12 +513,11 @@ test("Växjö: borta ur rubrik, sidfot, exempel och CTA; platsen finns kvar i F�
   await page.click("#demo");
   await page.waitForSelector("#res.on");
   await page.goto(base + "/#gratis");
-  await page.click(".pathcard[data-path=hantverkare]");
   await runWithText(page);
   assert.doesNotMatch(await page.textContent("#res"), /Växjö/);
-  assert.doesNotMatch(await page.evaluate(() => document.getElementById("txt").value + document.body.innerHTML.match(/Kund: [^\n]*/)?.[0]), /Växjö/);
+  assert.doesNotMatch(await page.evaluate(() => document.getElementById("txt").value + (document.body.innerHTML.match(/Kund: [^\n]*/)?.[0] || "")), /Växjö/);
   await page.goto(base + "/sa-granskar-vi-priser/");
-  assert.doesNotMatch(await page.textContent("header") + await page.textContent(".foot"), /Växjö/);
+  assert.doesNotMatch(await page.textContent("header") + await page.textContent("footer"), /Växjö/);
   await page.goto(base + "/foretagsuppgifter/");
   assert.match(await page.textContent("body"), /Växjö/);
   await context.close();

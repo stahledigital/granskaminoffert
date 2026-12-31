@@ -1398,13 +1398,11 @@ for (const [name, w, hgt] of [["mobil390", 390, 844], ["desktop1280", 1280, 900]
     try {
       await page.goto(h.base + "/#gratis"); await page.waitForSelector("#cmpoffer:not([hidden])");
       const t = await page.textContent("#cmpoffer");
-      assert.match(t, /Har du fler offerter för samma jobb\?/); assert.match(t, /49 kr/); assert.match(t, /inkl\. moms/); assert.match(t, /Ingen prenumeration/); assert.match(t, /1 offert|en offert i taget|jämföra 2–4 offerter/);
-      assert.equal((await page.textContent("#cmpo-go")).replace(/\s+/g, " ").trim(), "Jämför 2–4 offerter – 49 kr");
-      { const rv = (await page.textContent("#cmpo-rev")).replace(/\s+/g, " "); assert.ok(rv.includes("Jämför också företagens omdömen, betyg och antal recensioner sida vid sida när källor finns."), "föreslagen omdömesmening"); assert.match(rv, /Vilka källor som finns för just dina firmor visas innan du betalar\./); assert.doesNotMatch(rv, /senaste|exakt 5|alla firmor|poäng|kreditvärd|garanter|live/i, "inga överlöften/egen syntes"); assert.equal(await page.locator("#cmpo-rev").isVisible(), false, "detaljtexten ligger bakom Vad ingår?"); await page.click("#cmpoffer summary"); assert.equal(await page.locator("#cmpo-rev").isVisible(), true); await page.click("#cmpoffer summary"); } assert.equal(await page.getAttribute("#cmpo-go", "href"), "/jamfor/");
+      assert.match(t, /Har du fler offerter för samma jobb\?/); assert.match(t, /49 kr/); assert.match(t, /inkl\. moms/); assert.match(t, /ingen prenumeration/i); assert.match(t, /Engångsköp/);
+      assert.equal((await page.textContent("#cmpo-go")).replace(/\s+/g, " ").trim(), "Jämför 2–4 offerter");
+      assert.equal(await page.getAttribute("#cmpo-go", "href"), "/jamfor/");
       assert.ok(await noSideScroll(page));
       await page.screenshot({ path: join(EVIDENCE, `gratis_${name}_1_start_erbjudande.png`), fullPage: true });
-      await page.click('.pathcard[data-path="hantverkare"]'); assert.equal(await page.isVisible("#cmpoffer"), false, "ingen mottagaruppmaning till hantverkaren");
-      await page.click('.pathcard[data-path="mottagare"]'); assert.equal(await page.isVisible("#cmpoffer"), true);
       // resultat
       await page.click("#paste"); await page.fill("#txt", DOC_TEXT); await page.click("#run");
       await page.waitForSelector("#res.on"); await page.waitForSelector("#cmpcta:not([hidden])");
@@ -1420,7 +1418,6 @@ for (const [name, w, hgt] of [["mobil390", 390, 844], ["desktop1280", 1280, 900]
       assert.ok(order, "CTA efter resultatets nästa steg, inte före");
       assert.ok(await noSideScroll(page));
       await page.screenshot({ path: join(EVIDENCE, `gratis_${name}_2_resultat_cta.png`), fullPage: true });
-      await page.click('.pathcard[data-path="hantverkare"]'); assert.equal(await page.isVisible("#cmpcta"), false); assert.equal(await page.locator("#res a[href*='jamfor']").count(), 0);
       assert.deepEqual(errors, []);
     } finally { await ctx.close(); await h.close(); }
     // jämförelsen stängd (produktionsläget): ingen CTA någonstans
