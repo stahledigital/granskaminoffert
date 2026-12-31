@@ -149,20 +149,14 @@
     }
   }
 
-  var origGo = G.go;
-  G.go = function (name, opts) {
-    var res = origGo.call(G, name, opts);
-    setIntro(name);
-    wireTabs();
-    return res;
-  };
+  G.shell = { render: function (name) { setIntro(name); wireTabs(); } };
 
   function boot() {
     skeleton();
     wireTabs();
-    var target = G.routeTask();
+    var target = G.routeOf(location);
     G.measure.event('landing', {});
-    G.go(target, { push: false, reason: 'initial' });
+    G.go(target, { push: false, reason: 'init', focus: false });
     G.config.subscribe(function (C) {
       var badge = $('tab-badge-compare');
       if (badge && C && C.cfg) badge.textContent = priceFromConfig(C.cfg);
