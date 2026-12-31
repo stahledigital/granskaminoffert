@@ -15,15 +15,14 @@ var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis
   <p class="gate-note" id="free-gate-banner" hidden role="status"></p>
 
   <div class="drop" id="drop">
-    <span class="freetag">Gratis · Inget konto</span>
     <b>Lägg in din offert här</b>
-    <span class="drop-sub">PDF, foto på pappersoffert eller inklistrad text från mejl</span>
+    <span class="drop-sub">PDF, foto på pappersoffert eller text inklistrad från mejl</span>
     <div class="drop-actions">
       <button type="button" class="btn acc btn-lg" id="pickfile">Välj fil (PDF / bild)</button>
       <button type="button" class="btn quiet" id="pickcam">Ta foto</button>
       <button type="button" class="btn quiet" id="paste">Klistra in text</button>
     </div>
-    <span class="dragtip">…eller dra och släpp filen direkt i rutan</span>
+    <span class="dragtip">Du kan också dra och släppa filen direkt i rutan.</span>
     <input type="file" id="file" accept=".pdf,image/*,.txt" tabindex="-1" aria-label="Offertfil">
     <input type="file" id="cam" accept="image/*" capture="environment" tabindex="-1" aria-label="Foto av offert">
   </div>
@@ -37,8 +36,8 @@ var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis
   </div>
 
   <div class="demo-bar">
-    <button type="button" class="btn-link" id="demo">Vill du se svaret först? <u>Prova med en exempeloffert</u> →</button>
-    <a class="btn-link" href="#snabbkoll">Ingen fil än? <u>Snabbkolla pris &amp; ROT</u> ↓</a>
+    <button type="button" class="btn-link" id="demo">Prova med en exempeloffert</button>
+    <a class="btn-link" href="#snabbkoll">Ingen fil än? Snabbkolla timpris och ROT</a>
   </div>
 
   <p class="privinfo" id="privinfo"><strong>Trygg hantering:</strong> Offerten sparas inte hos oss och raderas efter granskningen. AI-läsning via Anthropic Claude – dölj gärna personnummer och adress om du kan. <a href="#om" id="privlink">Läs mer om dina uppgifter</a>.</p>
@@ -54,14 +53,14 @@ var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis
     <p class="cmph" id="cmpo-h" role="heading" aria-level="2">Har du fler offerter för samma jobb?</p>
     <p class="cmpmeta">Jämför 2–4 offerter sida vid sida – <strong><span data-cmp-price>49 kr</span> totalt inkl. moms</strong>. Engångsköp, ingen prenumeration.</p>
   </div>
-  <a class="btn sec" id="cmpo-go" href="/jamfor/" data-cmp="start" data-gmo-task="compare">Jämför 2–4 offerter →</a>
+  <a class="btn sec" id="cmpo-go" href="/jamfor/" data-cmp="start" data-gmo-task="compare">Jämför 2–4 offerter</a>
 </aside>
 <aside class="cmpoffer cmpoffer-quiet" id="fkoffer" hidden aria-labelledby="fko-h">
   <div class="cmpoffer-copy">
     <p class="cmph" id="fko-h" role="heading" aria-level="2">Ska du skicka offerten till kund?</p>
     <p class="cmpmeta">Få färdiga tilläggstexter och en kundklar PDF-bilaga – <strong>49 kr inkl. moms</strong>. Engångsköp.</p>
   </div>
-  <a class="btn sec" id="fko-go" href="/forkontroll/" data-fk="start" data-gmo-task="check">Förkontrollera min offert →</a>
+  <a class="btn sec" id="fko-go" href="/forkontroll/" data-fk="start" data-gmo-task="check">Förkontrollera min offert</a>
 </aside>
 
 <details id="om" class="gmo-details">
@@ -603,8 +602,8 @@ function render(result,isDemo,opts){
       <p>Vi gör ingen registerkoll automatiskt – kolla gärna själv att firman har F-skatt och är aktiv innan du bokar.</p>
     </div>
     <div class="firmkoll-links">
-      <a class="btn sec" href="https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt.4.58d555751259e4d661680006355.html" target="_blank" rel="noopener">Kolla F-skatt (Skatteverket) ↗</a>
-      <a class="btn sec" href="https://foretagsinfo.bolagsverket.se/sok-foretagsinformation-web/" target="_blank" rel="noopener">Sök i Bolagsverket ↗</a>
+      <a class="btn sec" href="https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt.4.58d555751259e4d661680006355.html" target="_blank" rel="noopener">Kolla F-skatt hos Skatteverket</a>
+      <a class="btn sec" href="https://foretagsinfo.bolagsverket.se/sok-foretagsinformation-web/" target="_blank" rel="noopener">Sök i Bolagsverket</a>
     </div>
   </aside>`;
   $('res').innerHTML=`${renderVerdictCard(result,isDemo,summary)}

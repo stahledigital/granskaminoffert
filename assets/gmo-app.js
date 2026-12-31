@@ -1,6 +1,6 @@
-/* GMO shell (gmo-v30-utkast): en ren, självklar arbetsyta direkt i första skärmbilden.
-   Samma skript driver /, /jamfor/ och /forkontroll/ med sömlös 3-flikars uppgiftsväxlare,
-   Ståhle Digital-identitet och 100 % kompatibilitet med live-API:t (gmo-api-v149). */
+/* GMO shell (gmo-v33 – Ritningsbord & Kontrollpenna):
+   En ren arbetsyta + ett äkta offertutklipp med röd marginalanteckning som enda minnesvärda grepp.
+   Noll pilar, noll små versaler, noll piller. Full kompatibilitet med live-API gmo-api-v149. */
 (function () {
   'use strict';
   var G = window.GMO, $ = G.$, el = G.el;
@@ -8,19 +8,16 @@
 
   var INTRO = {
     free: {
-      kicker: 'Gratis · Inget konto · Klart på under en minut',
-      h1: ['Förstå din hantverkaroffert ', 'innan du skriver på.'],
-      lead: 'Ladda upp PDF, ta ett foto eller klistra in text. Vi kontrollerar moms, ROT och räkning – och ger dig konkreta frågor att ställa.'
+      h1: 'Syna hantverkarofferten innan du säger ja.',
+      lead: 'Lägg in offerten som ligger i mejlen eller på köksbordet. På under en minut ser du om timmar, moms och ROT stämmer – och får ett färdigt mejl att skicka.'
     },
     compare: {
-      kicker: 'Engångsköp · 49 kr totalt inkl. moms · Betala efter kontroll',
-      h1: ['Jämför 2–4 hantverkarofferter ', 'sida vid sida.'],
-      lead: 'Lägg in offerterna för samma jobb. Se direkt vad som skiljer i omfattning, pris, moms, ROT och villkor innan du väljer.'
+      h1: 'Lägg 2–4 offerter bredvid varandra.',
+      lead: 'För dig som tagit in flera offerter på samma jobb. Se direkt vad som skiljer i omfattning, pris, moms, ROT och villkor. 49 kr totalt inkl. moms.'
     },
     check: {
-      kicker: 'För hantverkare · 49 kr per offert inkl. moms',
-      h1: ['Kolla din egen offert ', 'innan du skickar den.'],
-      lead: 'Kontrollera moms, ROT-underlag, pristyp och omfattning före utskick – få färdiga tilläggstexter och en PDF-bilaga till kunden.'
+      h1: 'Kontrollera din egen offert före utskick.',
+      lead: 'Gå igenom moms, ROT-underlag, pristyp och omfattning – och få färdiga tilläggstexter samt en PDF-bilaga. 49 kr inkl. moms.'
     }
   };
 
@@ -36,31 +33,9 @@
     return '49 kr';
   }
 
-  function brandMark() {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '22');
-    svg.setAttribute('height', '22');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p1.setAttribute('d', 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z');
-    var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p2.setAttribute('d', 'M14 3v5h5');
-    var p3 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p3.setAttribute('d', 'M9 14l2 2 4-4');
-    svg.appendChild(p1); svg.appendChild(p2); svg.appendChild(p3);
-    return svg;
-  }
-
   function buildTopbar() {
     return el('header', { class: 'gmo-topbar' },
       el('a', { class: 'gmo-brand', href: '/', 'data-gmo-task': 'free' },
-        brandMark(),
         el('span', { class: 'gmo-brand-name', text: 'Granska min offert' }),
         el('span', { class: 'gmo-brand-by', text: 'Ståhle Digital' })
       ),
@@ -72,6 +47,21 @@
         el('a', { href: '/faq/', text: 'Frågor' })
       )
     );
+  }
+
+  function buildHeroSheet() {
+    var sheet = el('aside', { class: 'hero-sheet', id: 'hero-sheet', 'aria-label': 'Exempel på räknefel i en påhittad offert' });
+    sheet.innerHTML =
+      '<div class="sheet-head"><strong>Offertutklipp · Målning av hall</strong><span>Påhittat exempel</span></div>' +
+      '<table class="sheet-table" aria-label="Exempelrader i en offert">' +
+        '<tr><td>Arbete, 33 h à 450 kr</td><td>14 850 kr</td></tr>' +
+        '<tr class="sheet-mark"><td>Material (färg, tejp, täckpapp)</td><td>1 860 kr</td></tr>' +
+        '<tr><td>Resa / servicebil</td><td>700 kr</td></tr>' +
+        '<tr class="sheet-sum"><td>Angiven summa inkl. moms</td><td>19 270 kr</td></tr>' +
+      '</table>' +
+      '<p class="sheet-note"><strong>Kontrollpenna (+1 860 kr):</strong> Raderna blir 17 410 kr, inte 19 270 kr. Materialet kan ha räknats in två gånger i totalsumman.</p>' +
+      '<div class="sheet-foot"><span>All räkning sker i fast kod, inte i AI.</span><button type="button" id="sheet-demo-btn">Öppna exempelgranskning</button></div>';
+    return sheet;
   }
 
   function buildTaskTabs() {
@@ -86,7 +76,6 @@
       )
     );
     if (G.ENTRY === 'check') {
-      tabs.classList.add('has-three');
       tabs.appendChild(el('a', { class: 'gmo-tab', href: '/forkontroll/', 'data-gmo-task': 'check', 'data-tab': 'check' },
         el('span', { class: 'gmo-tab-title', text: 'Kolla egen offert' }),
         el('span', { class: 'gmo-tab-badge', id: 'tab-badge-check', text: '49 kr' })
@@ -99,12 +88,18 @@
     var app = $('app');
     app.textContent = '';
     app.appendChild(buildTopbar());
+
     var intro = el('div', { class: 'intro', id: 'intro' },
-      el('p', { class: 'intro-kicker', id: 'intro-kicker' }),
       el('h1', { id: 'task-heading', tabindex: '-1' }),
-      el('p', { class: 'lead', id: 'lead' })
+      el('p', { class: 'lead', id: 'lead' }),
+      el('ul', { class: 'intro-facts', id: 'intro-facts' },
+        el('li', { text: 'Gratis för 1 offert, inget konto' }),
+        el('li', { text: 'Offerten sparas aldrig hos oss' }),
+        el('li', { text: 'ROT 2027 (30 %), moms och räkning i fast kod' })
+      )
     );
-    app.appendChild(intro);
+    var stage = el('div', { class: 'hero-stage', id: 'hero-stage' }, intro, buildHeroSheet());
+    app.appendChild(stage);
     app.appendChild(buildTaskTabs());
     app.appendChild(el('div', { id: 'gmo-notice', class: 'warnbox hidden', role: 'status', 'aria-live': 'polite' }));
     app.appendChild(el('div', { id: 'chooser', class: 'hidden' }));
@@ -114,78 +109,67 @@
   function setIntro(name) {
     var key = INTRO[name] ? name : 'free';
     var d = INTRO[key];
-    var kicker = $('intro-kicker');
-    if (kicker) kicker.textContent = d.kicker;
     var h = $('task-heading');
-    if (h) {
-      h.textContent = '';
-      h.appendChild(document.createTextNode(d.h1[0]));
-      if (d.h1[1]) {
-        h.appendChild(document.createElement('br'));
-        h.appendChild(el('em', { text: d.h1[1] }));
-      }
-    }
+    if (h) h.textContent = d.h1;
     var lead = $('lead');
     if (lead) lead.textContent = d.lead;
+    var sheet = $('hero-sheet');
+    if (sheet) sheet.hidden = (key !== 'free');
+    var stage = $('hero-stage');
+    if (stage) stage.style.gridTemplateColumns = key === 'free' ? '' : '1fr';
+    document.querySelectorAll('#gmo-tabs .gmo-tab').forEach(function (a) {
+      var active = a.dataset.tab === key;
+      a.classList.toggle('is-active', active);
+      if (active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
 
-    var tabs = $('gmo-tabs');
-    if (tabs) {
-      var links = tabs.querySelectorAll('.gmo-tab');
-      for (var i = 0; i < links.length; i++) {
-        var active = links[i].getAttribute('data-tab') === key;
-        links[i].classList.toggle('is-active', active);
-        if (active) links[i].setAttribute('aria-current', 'page');
-        else links[i].removeAttribute('aria-current');
-      }
+  function wireTabs() {
+    document.querySelectorAll('[data-gmo-task]').forEach(function (a) {
+      if (a.dataset.tabBound) return;
+      a.dataset.tabBound = '1';
+      a.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+        var target = a.dataset.gmoTask;
+        if (!target || !G.tasks[target]) return;
+        ev.preventDefault();
+        if (G.current && G.current.name === target) return;
+        G.go(target, { push: true, reason: 'tab' });
+        setIntro(target);
+      });
+    });
+    var sbtn = $('sheet-demo-btn');
+    if (sbtn && !sbtn.dataset.bound) {
+      sbtn.dataset.bound = '1';
+      sbtn.addEventListener('click', function () {
+        var d = $('demo');
+        if (d) d.click();
+      });
     }
   }
 
-  function refreshLiveBadges() {
-    if (G.config && G.config.load) {
-      G.config.load().then(function (state) {
-        var price = priceFromConfig(state && state.cfg);
-        var bCmp = $('tab-badge-compare');
-        if (bCmp) bCmp.textContent = price;
-        var cmpPrices = document.querySelectorAll('[data-cmp-price]');
-        for (var i = 0; i < cmpPrices.length; i++) cmpPrices[i].textContent = price;
-      }).catch(function () {});
-    }
-    var url = (G.API_BASE || '').replace(/\/$/, '') + '/health';
-    fetch(url, { headers: { accept: 'application/json' } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        if (!j || !j.freeGate) return;
-        var bFree = $('tab-badge-free');
-        if (bFree) bFree.textContent = j.freeGate.open ? 'Gratis' : 'Pausad';
-      })
-      .catch(function () {});
-  }
-
-  G.shell = {
-    render: function (name) {
-      setIntro(name);
-    },
-    renderChooser: function () {
-      G.go('free', { reason: 'init', focus: false });
-    }
+  var origGo = G.go;
+  G.go = function (name, opts) {
+    var res = origGo.call(G, name, opts);
+    setIntro(name);
+    wireTabs();
+    return res;
   };
 
-  function bootMode() {
-    var h = new URLSearchParams(location.hash.replace(/^#/, ''));
-    if (h.get('o') && h.get('r')) return 'readonly';
-    if (h.get('o') && h.get('t')) return 'resume';
-    var q = new URLSearchParams(location.search);
-    if (/^o_[0-9a-f]{32}$/.test(q.get('order') || '')) return 'resume';
-    return 'new';
+  function boot() {
+    skeleton();
+    wireTabs();
+    var target = G.routeTask();
+    G.measure.event('landing', {});
+    G.go(target, { push: false, reason: 'initial' });
+    G.config.subscribe(function (C) {
+      var badge = $('tab-badge-compare');
+      if (badge && C && C.cfg) badge.textContent = priceFromConfig(C.cfg);
+    });
+    G.config.load();
   }
 
-  function start() {
-    skeleton();
-    var name = G.routeOf(location);
-    var mode = bootMode();
-    G.measure.event('landing', { product: name, mode: mode });
-    G.go(name, { reason: 'init', focus: false });
-    refreshLiveBadges();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
