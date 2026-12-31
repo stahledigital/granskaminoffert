@@ -157,14 +157,14 @@ var TEMPLATE_CHECK=`<div id="receipt" class="receipt hidden" role="status" aria-
   <button type="button" class="btn ghost" id="restart">Byt offert</button>
 </section>
 
-<!-- STEG 4: väntan -->
+<!-- STEG 3: väntan -->
 <section id="s3" class="hidden" aria-labelledby="h-s3">
-  <ol class="steps" aria-label="Steg"><li>1 Offerter</li><li>2 Kontroll</li><li>3 Betala</li><li aria-current="step">4 Resultat</li></ol>
-  <h2 id="h-s3">Din jämförelse</h2>
+  <ol class="steps" aria-label="Steg"><li>1 Din offert</li><li>2 Betala</li><li aria-current="step">3 Resultat</li></ol>
+  <h2 id="h-s3">Din förkontroll</h2>
   <div id="statusbox" class="card" role="status" aria-live="polite"></div>
   <div id="recovery" class="card hidden">
     <h3 style="margin-top:0">Spara din länk</h3>
-    <p class="hint">Med den här länken kommer du tillbaka till resultatet, även om du stänger fliken. Den fungerar i 24 timmar. Dela den inte – den ger åtkomst till din jämförelse.</p>
+    <p class="hint">Med den här länken kommer du tillbaka till resultatet, även om du stänger fliken. Den fungerar i 24 timmar. Dela den inte – den ger åtkomst till din förkontroll.</p>
     <p class="mono" id="reclink"></p>
     <button type="button" class="btn ghost" id="copylink">Kopiera länk</button>
   </div>
