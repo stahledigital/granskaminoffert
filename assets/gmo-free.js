@@ -2,72 +2,78 @@
 (function(){
 'use strict';
 var G=window.GMO;
-var TEMPLATE=`<div class="pathsel" id="pathsel" role="group" aria-label="Välj din roll">
-  <button type="button" class="pathcard sel" data-path="mottagare" aria-pressed="true"><b>Jag har fått en offert</b><span>Förstå vad som står i den och vad du bör fråga om innan du skriver på.</span></button>
-  <button type="button" class="pathcard" data-path="hantverkare" aria-pressed="false"><b>Jag ska skicka en offert</b><span>Se vad kunden kommer att fråga om – innan du skickar.</span></button>
-</div>
-<p class="pathnote" id="pathnote" aria-live="polite">Du får en lista med det som är otydligt – och frågor att skicka till hantverkaren.</p>
-<!-- UX 2026-10-13 (Fable, Anders förslag): det betalda alternativet för vald väg ligger som knapp direkt under vägvalet; detaljtext bakom "Vad ingår?". Pris/villkorstext oförändrade. -->
-<aside class="cmpoffer" id="cmpoffer" hidden aria-labelledby="cmpo-h">
-  <p class="cmph" id="cmpo-h" role="heading" aria-level="2">Har du fler offerter för samma jobb?</p>
-  <a class="btn" id="cmpo-go" href="/jamfor/" data-cmp="start">Jämför 2–4 offerter – <span data-cmp-price>49 kr</span></a>
-  <p class="cmpmeta">Betalas en gång: <span data-cmp-price>49 kr</span> inkl. moms. Ingen prenumeration, ingen automatisk dragning.</p>
-  <details class="more"><summary>Vad ingår?</summary>
-    <p>Här granskas en offert i taget, gratis. Jämför mina offerter ställer 2–4 offerter för samma jobb sida vid sida – vad som ingår, pris och villkor.</p>
-    <p class="cmpreviews" id="cmpo-rev"><b>Jämför också företagens omdömen, betyg och antal recensioner sida vid sida när källor finns.</b> Vilka källor som finns för just dina firmor visas innan du betalar.</p>
-  </details>
-</aside>
-<aside class="cmpoffer" id="fkoffer" hidden aria-labelledby="fko-h">
-  <p class="cmph" id="fko-h" role="heading" aria-level="2">Ska du skicka en offert?</p>
-  <a class="btn" id="fko-go" href="/forkontroll/" data-fk="start">Förkontrollera min offert – 49 kr</a>
-  <p class="cmpmeta">Betalas en gång: 49 kr inkl. moms. Ingen prenumeration, ingen automatisk dragning.</p>
-  <details class="more"><summary>Vad ingår?</summary>
-    <p>Kontroll av din egen offert innan du skickar den: moms, ROT-underlag, pristyp, omfattning och tid. Du får frågor din kund sannolikt ställer och, efter din bekräftelse, färdiga tilläggstexter och en PDF-bilaga till kunden.</p>
-  </details>
-</aside>
-
-<p class="privinfo" id="privinfo">Offerten används bara för granskningen och raderas därefter. Inget konto. AI (Anthropic Claude) läser filen; svaret sparas högst 24 timmar för felsökning. Dölj personnummer, namn och adress – de behövs inte. <a href="#om" id="privlink">Mer om dina uppgifter</a>.</p>
-<p class="gate-note" id="free-gate-banner" hidden role="status"></p>
-<div class="drop" id="drop"><span class="freetag">Gratis · inget konto</span><b>Ladda upp din offert</b><span>PDF, foto eller text</span>
-  <div class="alt" style="justify-content:center;margin-top:16px">
-    <button type="button" class="btn acc" id="pickfile">Välj fil</button>
-    <button type="button" class="btn" id="pickcam">Ta foto</button>
+var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis">
+  <div class="rolebar">
+    <span class="rolebar-label">Vem är du?</span>
+    <div class="pathsel" id="pathsel" role="group" aria-label="Välj din roll">
+      <button type="button" class="pathcard sel" data-path="mottagare" aria-pressed="true"><b>Jag har fått en offert</b></button>
+      <button type="button" class="pathcard" data-path="hantverkare" aria-pressed="false"><b>Jag ska skicka en offert</b></button>
+    </div>
   </div>
-  <span class="dragtip">…eller dra filen hit</span>
-  <input type="file" id="file" accept=".pdf,image/*,.txt" tabindex="-1" aria-label="Offertfil">
-  <input type="file" id="cam" accept="image/*" capture="environment" tabindex="-1" aria-label="Foto av offert">
-</div>
-<div class="filepreview" id="filepreview" role="status"></div>
-<textarea id="txt" placeholder="Klistra in offerttexten här…"></textarea>
-<div id="runwrap" style="display:none">
-  <label class="optin"><input type="checkbox" id="statsopt"> <span>Bidra anonymt till prisstatistik. Sparar bara jobbtyp, län, prisband och vilka kontroller som föll ut – aldrig text, namn, företag eller belopp. <a href="/sa-granskar-vi-priser/">Läs vad som sparas</a>.</span></label>
-  <div class="alt"><button class="btn" id="run">Granska</button></div>
-</div>
+  <p class="pathnote" id="pathnote" aria-live="polite">Du får en lista med det som är otydligt – och frågor att skicka till hantverkaren.</p>
 
-<div class="loading" id="loading" role="status" aria-live="polite">Granskningen kan ta en stund.</div>
+  <p class="gate-note" id="free-gate-banner" hidden role="status"></p>
+
+  <div class="drop" id="drop">
+    <span class="freetag">Gratis · Inget konto</span>
+    <b>Lägg in din offert här</b>
+    <span class="drop-sub">PDF, foto på pappersoffert eller inklistrad text från mejl</span>
+    <div class="drop-actions">
+      <button type="button" class="btn acc" id="pickfile">Välj fil (PDF / bild)</button>
+      <button type="button" class="btn sec" id="pickcam">Ta foto</button>
+      <button type="button" class="btn sec" id="paste">Klistra in text</button>
+    </div>
+    <span class="dragtip">…eller dra och släpp filen direkt i rutan</span>
+    <input type="file" id="file" accept=".pdf,image/*,.txt" tabindex="-1" aria-label="Offertfil">
+    <input type="file" id="cam" accept="image/*" capture="environment" tabindex="-1" aria-label="Foto av offert">
+  </div>
+
+  <div class="filepreview" id="filepreview" role="status"></div>
+  <textarea id="txt" placeholder="Klistra in hela eller delar av offerttexten här (belopp, arbete, material, villkor)…"></textarea>
+
+  <div id="runwrap" style="display:none">
+    <label class="optin"><input type="checkbox" id="statsopt"> <span>Bidra anonymt till prisstatistik (bara jobbtyp, län, prisband och utfall – aldrig text, namn eller belopp). <a href="/sa-granskar-vi-priser/">Läs mer</a>.</span></label>
+    <div class="alt"><button class="btn acc btn-lg" id="run">Granska offerten nu</button></div>
+  </div>
+
+  <div class="demo-bar">
+    <button type="button" class="btn-link" id="demo">Vill du se svaret först? <u>Prova med en exempeloffert</u> →</button>
+  </div>
+
+  <p class="privinfo" id="privinfo"><strong>Trygg hantering:</strong> Offerten sparas inte hos oss och raderas efter granskningen. AI-läsning via Anthropic Claude – dölj gärna personnummer och adress om du kan. <a href="#om" id="privlink">Läs mer om dina uppgifter</a>.</p>
+</section>
+
+<div class="loading" id="loading" role="status" aria-live="polite">Granskningen pågår – det tar normalt 10–25 sekunder.</div>
 <div class="errbox" id="errbox" role="alert"></div>
 <div class="sr" id="announce" role="status" aria-live="polite"></div>
-<div class="alt">
-  <button class="btn ghost" id="demo">Prova med en exempeloffert</button>
-  <button class="btn ghost" id="paste">Klistra in text i stället</button>
-</div>
 <div class="res" id="res" data-nosnippet tabindex="-1" aria-label="Granskningsresultat"></div>
 
-<details id="om">
+<aside class="cmpoffer cmpoffer-quiet" id="cmpoffer" hidden aria-labelledby="cmpo-h">
+  <div class="cmpoffer-copy">
+    <p class="cmph" id="cmpo-h" role="heading" aria-level="2">Har du fler offerter för samma jobb?</p>
+    <p class="cmpmeta">Jämför 2–4 offerter sida vid sida – <strong><span data-cmp-price>49 kr</span> totalt inkl. moms</strong>. Engångsköp, ingen prenumeration.</p>
+  </div>
+  <a class="btn sec" id="cmpo-go" href="/jamfor/" data-cmp="start" data-gmo-task="compare">Jämför 2–4 offerter →</a>
+</aside>
+<aside class="cmpoffer cmpoffer-quiet" id="fkoffer" hidden aria-labelledby="fko-h">
+  <div class="cmpoffer-copy">
+    <p class="cmph" id="fko-h" role="heading" aria-level="2">Ska du skicka offerten till kund?</p>
+    <p class="cmpmeta">Få färdiga tilläggstexter och en kundklar PDF-bilaga – <strong>49 kr inkl. moms</strong>. Engångsköp.</p>
+  </div>
+  <a class="btn sec" id="fko-go" href="/forkontroll/" data-fk="start" data-gmo-task="check">Förkontrollera min offert →</a>
+</aside>
+
+<details id="om" class="gmo-details">
 <summary>Om tjänsten och dina uppgifter</summary>
 <div class="body">
-<p>Tjänsten är avsedd för hantverksarbete. Material som ingår i hantverkarens offert omfattas. Materialinköp, produktköp och abonnemang stöds ännu inte.</p>
-<p>Granska min offert läser offerten med hjälp av AI (Anthropic Claude) och ger en uppskattning av vad som står i dokumentet — inte ett juridiskt utlåtande och ingen kontroll mot externa register (t.ex. Skatteverket).</p>
-<p>Offerten (foto, PDF eller text) skickas till Anthropic för att kunna analyseras. Anthropic behåller in- och utdata i upp till 30 dagar enligt sin egen policy, längre om innehållet flaggats av deras säkerhetssystem — se <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropics policy för dataretention</a>.</p>
-<p>Vi sparar inte själva offertfilen eller den inklistrade texten i vår egen infrastruktur. Vi behåller AI:ts svar (som kan innehålla uppgifter hämtade ur offerten, t.ex. belopp eller adress) samt teknisk information inklusive din IP-adress i högst 24 timmar, enbart för att kunna felsöka fel — därefter raderas det automatiskt.</p>
-<p>Vi använder Cloudflare Web Analytics för kakfri besöks- och prestandastatistik. Offerttext, filer och granskningsresultat skickas inte till besöksmätningen.</p>
-<p>Prisbilden i resultatet räknas av vår egen kod mot referensintervall från offentliga källor (SCB, Skatteverket, Konsumentverket och namngivna prisguider) – se <a href="/sa-granskar-vi-priser/">Så granskar vi priser</a>. Om du kryssar i "Bidra anonymt till prisstatistik" sparar vi, utan koppling till dig eller offerten, ett fåtal grova uppgifter: jobbtyp, län, summaband, timprisband, ungefärlig andel arbete/material, om ROT förekom, vilka kontroller som föll ut och datum. Aldrig fritext, företagsnamn, organisationsnummer, personnamn, adress, IP-adress eller filnamn. Rutan är avbockad som standard. Uppgifterna används för att på sikt visa egna referensintervall per län.</p>
-<p>Vi räknar också hur många granskningar som blev klara, hur ofta Kopiera, e-post eller SMS används och hur ofta länkarna till Ståhle Digital klickas. Det är bara räknare med händelsens namn och vald roll – ingen offerttext, inga belopp, ingen IP-adress och inga filnamn.</p>
-<p>Läs mer i <a href="https://stahledigital.se/integritet">Ståhle Digitals integritetspolicy</a>.</p>
+<p>Tjänsten är avsedd för hantverksarbete (bygg, renovering, el, VVS, tak, måleri och mark). Material som ingår i hantverkarens offert omfattas.</p>
+<p>Granska min offert läser offerten med hjälp av AI (Anthropic Claude) och räknar kontroller mot fasta regler i vår egen kod. Resultatet är ett beslutsstöd, inte juridisk rådgivning och ingen registerkontroll mot t.ex. Skatteverket.</p>
+<p>Offerten (foto, PDF eller text) skickas till Anthropic för analys. Anthropic behåller in- och utdata i upp till 30 dagar enligt sin policy – se <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropics policy för dataretention</a>.</p>
+<p>Vi sparar inte själva offertfilen eller den inklistrade texten i vår egen infrastruktur. AI:ts svar och teknisk logg (inkl. IP-adress) sparas högst 24 timmar enbart för felsökning och raderas sedan automatiskt.</p>
+<p>Prisbilden räknas mot offentliga källor (SCB, Skatteverket, Konsumentverket och öppna prisundersökningar) – se <a href="/sa-granskar-vi-priser/">Så granskar vi priser</a>. Rutan för anonym prisstatistik är avbockad som standard.</p>
+<p>Vi använder kakfri besöksmätning (Cloudflare Web Analytics). Läs mer i <a href="https://stahledigital.se/integritet">Ståhle Digitals integritetspolicy</a>.</p>
 </div>
 </details>
-
-<p class="foot">Ett verktyg från <a href="https://stahledigital.se/verkstaden">Ståhle Digital</a> · <a href="/foretagsuppgifter/">Företagsuppgifter</a> · <a href="/jamfor/angra/" id="ftbuy">Ångra ett köp</a> · <a href="mailto:hej@stahledigital.se" data-cta="epost">hej@stahledigital.se</a></p>
 `;
 G.registerTask('free',{
   template:TEMPLATE,

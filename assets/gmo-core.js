@@ -170,21 +170,20 @@
   G.setBusy = function (on, why) { if (on) { G.busy.n++; G.busy.why = why || G.busy.why; } else { G.busy.n = Math.max(0, G.busy.n - 1); if (!G.busy.n) G.busy.why = ''; } };
 
   var TITLES = {
-    none: 'Granska din hantverkaroffert – bygg, renovering och installation',
-    free: 'Granska en offert gratis – Granska min offert',
-    compare: 'Jämför mina offerter – Granska min offert',
-    check: 'Förkontroll av min offert – Granska min offert'
+    none: 'Granska din hantverkaroffert gratis | Granska min offert',
+    free: 'Granska din hantverkaroffert gratis | Granska min offert',
+    compare: 'Jämför 2–4 hantverkarofferter sida vid sida | Granska min offert',
+    check: 'Förkontrollera din egen offert före utskick | Granska min offert'
   };
   G.TITLES = TITLES;
   function routeOf(loc) {
     var p = loc.pathname.replace(/\/index\.html$/, '/');
     if (/^\/jamfor\/?$/.test(p)) return 'compare';
     if (/^\/forkontroll\/?$/.test(p)) return 'check';
-    if (p === '/' && /(^|[#&])gratis(&|$)/.test(loc.hash)) return 'free';
-    return 'none';
+    return 'free';
   }
   G.routeOf = routeOf;
-  G.urlOf = function (name) { return name === 'compare' ? '/jamfor/' : name === 'check' ? '/forkontroll/' : name === 'free' ? '/#gratis' : '/'; };
+  G.urlOf = function (name) { return name === 'compare' ? '/jamfor/' : name === 'check' ? '/forkontroll/' : '/'; };
 
   G.notice = function (msg) {
     var n = G.$('gmo-notice'); if (!n) return;
