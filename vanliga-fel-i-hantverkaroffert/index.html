@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="gmo-v37">
+<meta name="app-version" content="gmo-v38">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0f1c29">
@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/gmo.css?v=gmo-v37">
+<link rel="stylesheet" href="/assets/gmo.css?v=gmo-v38">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,6 +64,7 @@
     <nav class="gmo-nav" aria-label="Huvudmeny">
       <a href="/timpris-hantverkare/">Timpris</a>
       <a href="/rot-avdrag/">ROT</a>
+      <a href="/faktura-hogre-an-offert/">Faktura</a>
       <a href="/vanliga-fel-i-hantverkaroffert/" aria-current="page">Offertfällor</a>
       <a href="/checklista-hantverkaroffert/">Checklista</a>
       <a href="/faq/">Frågor</a>
@@ -72,7 +73,7 @@
 
   <div class="doc-head">
     <p class="doc-crumb"><a href="/">Granska min offert</a> / Vanliga fel i hantverkarofferter</p>
-    <h1>6 vanliga räknefel och fällor i hantverkarofferter.</h1>
+    <h1>6 vanliga räknefel och fällor i hantverkarofferter</h1>
     <p class="lead">Räkne- och skrivfel i offerter märks ofta först på slutfakturan om ingen kontrollräknar. Här är sex påhittade exempel ur vår testbank – med facit och den exakta frågan att mejla.</p>
   </div>
 
@@ -81,42 +82,42 @@
       <h2>1. Materialraden räknas in två gånger i totalsumman</h2>
       <div class="trap-clip"><strong>Påhittad offert · Målning av hall:</strong> Arbete 33&nbsp;h à 450&nbsp;kr = 14&nbsp;850&nbsp;kr · <mark>Material 1&nbsp;860&nbsp;kr</mark> · Resa 700&nbsp;kr · Övrigt 0&nbsp;kr · <strong>Angiven total: 19&nbsp;270&nbsp;kr</strong> (inkl. moms).</div>
       <p><strong>Vad som avviker:</strong> Raderna blir <strong>17&nbsp;410&nbsp;kr</strong>, men totalen anger 19&nbsp;270&nbsp;kr. Skillnaden är exakt <strong>+1&nbsp;860&nbsp;kr</strong> – samma belopp som materialraden.</p>
-      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Raderna summerar till 17 410 kr medan totalen står på 19 270 kr – har materialraden på 1 860 kr råkat räknas in två gånger?</span><div><button type="button" class="btn ghost trap-copy" style="margin-top:8px;min-height:36px;padding:0 12px;font-size:13px">Kopiera frågan</button></div></div>
+      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Raderna summerar till 17 410 kr medan totalen står på 19 270 kr – har materialraden på 1 860 kr råkat räknas in två gånger?</span><div><button type="button" class="btn ghost trap-copy" aria-label="Kopiera frågan om dubbelräknat material">Kopiera frågan</button></div></div>
     </article>
 
     <article class="trap-item" id="falla-2">
       <h2>2. Offerten säger inte om priserna är med eller utan moms</h2>
       <div class="trap-clip"><strong>Påhittad offert · Golvläggning:</strong> Arbete 11&nbsp;h à 520&nbsp;kr = 5&nbsp;720&nbsp;kr · Material 2&nbsp;670&nbsp;kr · Resa 200&nbsp;kr · Övrigt 0&nbsp;kr · <mark>Totalt: 8&nbsp;590&nbsp;kr (ingen uppgift om moms)</mark>.</div>
-      <p><strong>Varför det spelar roll:</strong> Skillnaden mellan inklusive och exklusive moms är 25&nbsp;% (över 2&nbsp;100&nbsp;kr i det här lilla jobbet). Mot privatperson ska priset anges inklusive moms, men utan texten riskerar du en överraskning på fakturan.</p>
-      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Är golvoffertens 8 590 kr angivet inklusive eller exklusive moms?</span><div><button type="button" class="btn ghost trap-copy" style="margin-top:8px;min-height:36px;padding:0 12px;font-size:13px">Kopiera frågan</button></div></div>
+      <p><strong>Varför det spelar roll:</strong> Om 8&nbsp;590&nbsp;kr visar sig vara exklusive moms läggs 25&nbsp;% på (2&nbsp;147,50&nbsp;kr extra i det här lilla jobbet). Mot privatperson ska priset anges inklusive moms, men utan texten riskerar du en överraskning på fakturan.</p>
+      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Är golvoffertens 8 590 kr angivet inklusive eller exklusive moms?</span><div><button type="button" class="btn ghost trap-copy" aria-label="Kopiera frågan om moms">Kopiera frågan</button></div></div>
     </article>
 
     <article class="trap-item" id="falla-3">
       <h2>3. Arbetsraden stämmer inte med timmar gånger timpris</h2>
       <div class="trap-clip"><strong>Påhittad offert · Målning av hall:</strong> <mark>Arbete 13&nbsp;h à 490&nbsp;kr = 8&nbsp;370&nbsp;kr</mark> · Material 1&nbsp;180&nbsp;kr · Resa 300&nbsp;kr · Övrigt 0&nbsp;kr · Totalt 9&nbsp;850&nbsp;kr (inkl. moms).</div>
       <p><strong>Vad som avviker:</strong> 13 timmar × 490&nbsp;kr blir <strong>6&nbsp;370&nbsp;kr</strong>, inte 8&nbsp;370&nbsp;kr. Totalsumman ser ut att stämma med delposterna, men arbetsraden är <strong>2&nbsp;000&nbsp;kr högre</strong> än timmarna ger.</p>
-      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">13 timmar à 490 kr blir 6 370 kr medan arbetsraden står på 8 370 kr – är det timantalet, timpriset eller arbetsbeloppet som blivit fel?</span><div><button type="button" class="btn ghost trap-copy" style="margin-top:8px;min-height:36px;padding:0 12px;font-size:13px">Kopiera frågan</button></div></div>
+      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">13 timmar à 490 kr blir 6 370 kr medan arbetsraden står på 8 370 kr – är det timantalet, timpriset eller arbetsbeloppet som blivit fel?</span><div><button type="button" class="btn ghost trap-copy" aria-label="Kopiera frågan om timmar gånger timpris">Kopiera frågan</button></div></div>
     </article>
 
     <article class="trap-item" id="falla-4">
       <h2>4. Resan står på en egen rad men saknas i totalsumman</h2>
       <div class="trap-clip"><strong>Påhittad offert · Golvläggning:</strong> Arbete 41&nbsp;h à 630&nbsp;kr = 25&nbsp;830&nbsp;kr · Material 2&nbsp;160&nbsp;kr · <mark>Resa 1&nbsp;100&nbsp;kr</mark> · Övrigt 0&nbsp;kr · <strong>Angiven total: 27&nbsp;990&nbsp;kr</strong> (inkl. moms).</div>
       <p><strong>Vad som avviker:</strong> Raderna blir <strong>29&nbsp;090&nbsp;kr</strong> – 1&nbsp;100&nbsp;kr mer än totalen, exakt samma belopp som resan. Risken är att resan hamnar ovanpå fakturan i efterhand.</p>
-      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Vilket totalbelopp gäller för golvjobbet – 27 990 kr (där resan ingår) eller 29 090 kr inklusive reseraden på 1 100 kr?</span><div><button type="button" class="btn ghost trap-copy" style="margin-top:8px;min-height:36px;padding:0 12px;font-size:13px">Kopiera frågan</button></div></div>
+      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Vilket totalbelopp gäller för golvjobbet – 27 990 kr (där resan ingår) eller 29 090 kr inklusive reseraden på 1 100 kr?</span><div><button type="button" class="btn ghost trap-copy" aria-label="Kopiera frågan om reseraden">Kopiera frågan</button></div></div>
     </article>
 
     <article class="trap-item" id="falla-5">
       <h2>5. Totalsumman är högre än summan av alla synliga rader</h2>
       <div class="trap-clip"><strong>Påhittad offert · Målning av hall:</strong> Arbete 23&nbsp;h à 630&nbsp;kr = 14&nbsp;490&nbsp;kr · Material 1&nbsp;520&nbsp;kr · Resa 500&nbsp;kr · Övrigt 0&nbsp;kr · <mark>Angiven total: 18&nbsp;510&nbsp;kr</mark> (inkl. moms).</div>
       <p><strong>Vad som avviker:</strong> De synliga raderna blir <strong>16&nbsp;510&nbsp;kr</strong>. Totalen är <strong>2&nbsp;000&nbsp;kr högre</strong> utan någon rad som förklarar vad skillnaden avser.</p>
-      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Raderna summerar till 16 510 kr medan totalen är 18 510 kr – finns något mer arbete eller material som saknas bland raderna?</span><div><button type="button" class="btn ghost trap-copy" style="margin-top:8px;min-height:36px;padding:0 12px;font-size:13px">Kopiera frågan</button></div></div>
+      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Raderna summerar till 16 510 kr medan totalen är 18 510 kr – finns något mer arbete eller material som saknas bland raderna?</span><div><button type="button" class="btn ghost trap-copy" aria-label="Kopiera frågan om högre totalsumma">Kopiera frågan</button></div></div>
     </article>
 
     <article class="trap-item" id="falla-6">
       <h2>6. ”Rivning och återställning” utan fast pris eller avgränsning</h2>
       <div class="trap-clip"><strong>Påhittad rad:</strong> <mark>”Rivning och återställning, 28&nbsp;000&nbsp;kr.”</mark> (Varken pristyp, bortforsling eller exakt ytskikt anges.)</div>
       <p><strong>Varför det blir dyrt:</strong> Enligt konsumenttjänstlagen får ett <em>ungefärligt pris</em> överskridas med högst 15&nbsp;% om inget annat har avtalats (<a href="/faktura-hogre-an-offert/">se 15&nbsp;%-kalkylatorn</a>), medan ett <em>löpande pris</em> saknar tak. Står det inte att bortforsling och container ingår kan tusenlappar tillkomma.</p>
-      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Är priset fast eller ungefärligt, vilka ytor rivs, ingår bortforsling av rivningsmassor och exakt vilka ytskikt återställs?</span><div><button type="button" class="btn ghost trap-copy" style="margin-top:8px;min-height:36px;padding:0 12px;font-size:13px">Kopiera frågan</button></div></div>
+      <div class="trap-ask"><b>Fråga att mejla hantverkaren</b><span class="trap-q">Är priset fast eller ungefärligt, vilka ytor rivs, ingår bortforsling av rivningsmassor och exakt vilka ytskikt återställs?</span><div><button type="button" class="btn ghost trap-copy" aria-label="Kopiera frågan om rivning och återställning">Kopiera frågan</button></div></div>
     </article>
 
     <div class="box">
@@ -139,18 +140,21 @@
       <a href="/faq/">Frågor och filmer</a>
       <a href="/foretagsuppgifter/">Företagsuppgifter</a>
     </div>
-    <p>Ett verktyg från <a href="https://stahledigital.se/">Ståhle Digital</a> · <a href="https://materialraknaren.se/kalkyl-och-offert">Materialräknaren · Kalkyl &amp; offert</a> · <a href="mailto:hej@stahledigital.se">hej@stahledigital.se</a></p>
+    <p>Ett verktyg från <a href="https://stahledigital.se/">Ståhle Digital</a> · <a href="https://stahledigital.se/integritet">Integritet</a> · <a href="https://materialraknaren.se/kalkyl-och-offert">Materialräknaren · Kalkyl &amp; offert</a> · <a href="mailto:hej@stahledigital.se">hej@stahledigital.se</a></p>
   </footer>
 </div>
 <script>
 document.querySelectorAll('.trap-copy').forEach(function(btn){
   btn.addEventListener('click',function(){
     var q=btn.closest('.trap-ask').querySelector('.trap-q');
-    if(!q||!navigator.clipboard)return;
-    navigator.clipboard.writeText(q.textContent.trim()).then(function(){
-      btn.textContent='Kopierat!';
-      setTimeout(function(){btn.textContent='Kopiera frågan';},1800);
-    },function(){});
+    if(!q)return;
+    var txt=q.textContent.trim();
+    var ok=function(){btn.textContent='Kopierat!';setTimeout(function(){btn.textContent='Kopiera frågan';},1800);};
+    var fallback=function(){
+      try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var c=document.execCommand('copy');document.body.removeChild(ta);if(c){ok();return;}}catch(_){}
+      btn.textContent='Markera och kopiera';setTimeout(function(){btn.textContent='Kopiera frågan';},2200);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fallback);}else{fallback();}
   });
 });
 </script>

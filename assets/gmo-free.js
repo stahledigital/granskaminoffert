@@ -5,30 +5,47 @@ var G=window.GMO;
 var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis">
   <p class="gate-note" id="free-gate-banner" hidden role="status"></p>
 
-  <div class="drop" id="drop">
-    <b>Lägg in din offert här</b>
-    <span class="drop-sub">PDF, foto på pappersoffert eller inklistrad text från mejl</span>
-    <div class="drop-actions">
-      <button type="button" class="btn acc btn-lg" id="pickfile">Välj fil (PDF / bild)</button>
-      <button type="button" class="btn quiet" id="pickcam">Ta foto</button>
-      <button type="button" class="btn quiet" id="paste">Klistra in text</button>
+  <div class="work-grid">
+    <div class="work-main">
+      <div class="drop" id="drop">
+        <b>Lägg in din offert här</b>
+        <span class="drop-sub">PDF, foto på pappersoffert eller inklistrad text från mejl</span>
+        <div class="drop-actions">
+          <button type="button" class="btn acc btn-lg" id="pickfile">Välj fil (PDF / bild)</button>
+          <button type="button" class="btn quiet" id="pickcam">Ta foto</button>
+          <button type="button" class="btn quiet" id="paste">Klistra in text</button>
+        </div>
+        <span class="dragtip">Du kan också dra och släppa filen direkt i rutan.</span>
+        <input type="file" id="file" accept=".pdf,image/*,.txt" tabindex="-1" aria-label="Offertfil">
+        <input type="file" id="cam" accept="image/*" capture="environment" tabindex="-1" aria-label="Foto av offert">
+      </div>
+
+      <div class="filepreview" id="filepreview" role="status"></div>
+      <textarea id="txt" placeholder="Klistra in hela eller delar av offerttexten här (belopp, arbete, material, villkor)…"></textarea>
+
+      <div id="runwrap" style="display:none">
+        <label class="optin"><input type="checkbox" id="statsopt"> <span>Bidra anonymt till prisstatistik (bara jobbtyp, län, prisband och utfall – aldrig text, namn eller belopp). <a href="/sa-granskar-vi-priser/">Läs mer</a>.</span></label>
+        <div class="alt"><button class="btn acc btn-lg" id="run">Granska offerten nu</button></div>
+      </div>
+
+      <div class="demo-bar">
+        <button type="button" class="btn-link" id="demo">Prova med en exempeloffert</button>
+        <a class="btn-link" href="#snabbkoll">Ingen fil än? Snabbkolla timpris och ROT</a>
+      </div>
     </div>
-    <span class="dragtip">Du kan också dra och släppa filen direkt i rutan.</span>
-    <input type="file" id="file" accept=".pdf,image/*,.txt" tabindex="-1" aria-label="Offertfil">
-    <input type="file" id="cam" accept="image/*" capture="environment" tabindex="-1" aria-label="Foto av offert">
-  </div>
 
-  <div class="filepreview" id="filepreview" role="status"></div>
-  <textarea id="txt" placeholder="Klistra in hela eller delar av offerttexten här (belopp, arbete, material, villkor)…"></textarea>
-
-  <div id="runwrap" style="display:none">
-    <label class="optin"><input type="checkbox" id="statsopt"> <span>Bidra anonymt till prisstatistik (bara jobbtyp, län, prisband och utfall – aldrig text, namn eller belopp). <a href="/sa-granskar-vi-priser/">Läs mer</a>.</span></label>
-    <div class="alt"><button class="btn acc btn-lg" id="run">Granska offerten nu</button></div>
-  </div>
-
-  <div class="demo-bar">
-    <button type="button" class="btn-link" id="demo">Prova med en exempeloffert</button>
-    <a class="btn-link" href="#snabbkoll">Ingen fil än? Snabbkolla timpris och ROT</a>
+    <aside class="hero-sheet" id="hero-sheet" aria-label="Exempel på räknefel i en påhittad offert">
+      <div class="sheet-head"><strong>Offertutklipp · Målning av hall</strong><span>Påhittat exempel</span></div>
+      <table class="sheet-table" aria-label="Exempelrader i en påhittad offert">
+        <tr class="sheet-mark"><td>Arbete, 13&nbsp;h à 490&nbsp;kr</td><td><span class="pen-wrap">8&nbsp;370&nbsp;kr<svg class="pen-ring" viewBox="0 0 110 38" fill="none" aria-hidden="true"><path d="M12 19C10 7 42 3 78 5C101 6 108 16 101 26C93 36 46 37 18 32C4 29 5 16 19 11" stroke="#c43228" stroke-width="2.2" stroke-linecap="round"/></svg></span></td></tr>
+        <tr><td>Material (färg, tejp, täckpapp)</td><td>1&nbsp;180&nbsp;kr</td></tr>
+        <tr><td>Resa / servicebil</td><td>300&nbsp;kr</td></tr>
+        <tr><td>Övrigt</td><td>0&nbsp;kr</td></tr>
+        <tr class="sheet-sum"><td>Summa inkl. moms</td><td>9&nbsp;850&nbsp;kr</td></tr>
+      </table>
+      <div class="pen-note"><span>13 timmar à 490&nbsp;kr blir 6&nbsp;370&nbsp;kr – arbetsraden är 2&nbsp;000&nbsp;kr för hög.</span><span class="pen-ink">6&nbsp;370&nbsp;kr?</span></div>
+      <div class="sheet-foot"><span>Fasta regler kollar timmar, moms och ROT.</span><button type="button" data-open-demo="1">Öppna exempelgranskning</button></div>
+    </aside>
   </div>
 
   <p class="privinfo" id="privinfo"><strong>Trygg hantering:</strong> Vi sparar inte offerten. Svaret (som kan innehålla uppgifter ur offerten) och teknisk logg raderas inom 24 timmar. AI-läsning via Anthropic Claude (sparar normalt i upp till 30 dagar). <a href="#om" id="privlink">Läs mer om dina uppgifter</a>.</p>
@@ -90,7 +107,7 @@ const demoResult={
   calcCoverage:"checked",
   calcNote:"Kontrollerade 13 h × 490 kr = 6 370 kr mot angiven arbetssumma 8 370 kr (avvikelse +2 000 kr). Delposterna 8 370 + 1 180 + 300 + 0 summerar till 9 850 kr.",
   clarify:[
-    {key:"Pristyp",text:"Offerten anger inte om 9 850 kr är fast pris, ungefärligt pris (får överskridas med högst 15 % om inget annat avtalats, med undantag för avtalade pristillägg) eller löpande räkning."},
+    {key:"Pristyp",text:"Offerten anger inte om 9 850 kr är fast pris, ungefärligt pris (får överskridas med högst 15 % om inget annat avtalats, utöver rätt till pristillägg enligt 38 § konsumenttjänstlagen) eller löpande räkning."},
     {key:"Startdatum",text:"Inget startdatum eller beräknat färdigställande anges."},
     {key:"ÄTA",text:"Inget om hur tillkommande arbete prissätts eller godkänns."},
     {key:"Garanti",text:"Varken ansvarsförsäkring eller garanti på arbetet nämns."}
@@ -117,7 +134,7 @@ const demoResult={
       {id:"pristyp",status:"flagga",title:"Pristyp",text:"Offerten anger inte om priset är fast, ungefärligt eller löpande. Ett ungefärligt pris får överskridas med högst 15 % om inte annat avtalats (utöver rätt till pristillägg enligt 38 § konsumenttjänstlagen); ett löpande pris har inget tak.",source:"Konsumentverket, Anlita hantverkare, 2026"}
     ],
     compared:[
-      {id:"tim_malare",mode:"inom",title:"Marknad – timpris målare",text:"Timpriset 490 kr per timme inkl. moms ligger inom referensintervallet för målare (480–750 kr/h inkl. moms; Hantverkskollen 2026, SCB lönestatistik 2025).",source:"Hantverkskollen 2026, SCB lönestatistik 2025"}
+      {id:"tim_malare",mode:"inom",title:"Marknad – timpris målare",text:"Timpriset 490 kr per timme inkl. moms ligger inom referensintervallet för målare (480–750 kr/h inkl. moms; Hantverkskollen 2026, Byggahus.se 2024 och SCB).",source:"Hantverkskollen 2026, Byggahus.se 2024 och SCB"}
     ],
     cannotAssess:[
       {title:"ROT-avdrag",text:"Offerten redovisar inget ROT-avdrag. Vill du använda ROT (30 % på arbetskostnaden inkl. moms) behöver det läggas in i offerten.",source:"Skatteverket, Rot och rut"}
@@ -527,7 +544,7 @@ function render(result,isDemo,opts){
   const statedN=(result.stated||[]).length;
   const clarifyWord=clarifyN===1?'sak att förtydliga':'saker att förtydliga';
   const priceFrag=priceSummaryFragment(result);
-  const summary=`${clarifyN} ${clarifyWord}, ${calcSummaryFragment(result)}${priceFrag}, ${statedN} ${statedN===1?'uppgift som framgår':'uppgifter som framgår'} tydligt.`;
+  const summary=`${clarifyN} ${clarifyWord}, ${calcSummaryFragment(result)}${priceFrag}, ${statedN} ${statedN===1?'uppgift som anges (inte verifierad)':'uppgifter som anges (inte verifierade)'}.`;
   const items=messageItems(result);
 
   const firmKollHtml=`<aside class="firmkoll" aria-labelledby="firmkoll-h">
@@ -577,14 +594,25 @@ function render(result,isDemo,opts){
 }
 
 async function copyOut(text,btn,label,doneMsg){
+  let copied=false;
   try{
-    await navigator.clipboard.writeText(text);
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);copied=true;}
+  }catch(e){}
+  if(!copied){
+    try{
+      const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+      copied=document.execCommand('copy');document.body.removeChild(ta);
+    }catch(e){}
+  }
+  if(copied){
     trackShare('copy');
     btn.textContent='Kopierat!';
     $('announce').textContent=doneMsg;
     setTimeout(()=>{btn.textContent=label;},1800);
-  }catch(e){
-    showError('Kunde inte kopiera automatiskt — markera och kopiera texten manuellt.');
+  }else{
+    btn.textContent='Markera och kopiera manuellt';
+    setTimeout(()=>{btn.textContent=label;},2400);
   }
 }
 
@@ -684,6 +712,7 @@ $('demo').onclick=()=>{
   render(demoResult,true);
   G.measure.event('example_view',{product:'free'});
 };
+root.querySelectorAll('[data-open-demo]').forEach(btn=>{btn.addEventListener('click',()=>$('demo').click());});
 function resetFree(){
   wsF.file=null;wsF.text='';wsF.result=null;wsF.demoActive=false;
   G.measure.demoSeen=false;
@@ -775,7 +804,11 @@ function handleFile(f,kind){
 function laddaFil(orig,f,kind,gen){
   const fresh=()=>!dead&&gen===inputGen;
   if(f.size>MAX_BYTES){showError('Filen är för stor (max 8 MB).');mError('size','input');return;}
-  if(f.type.startsWith('text')||/\.txt$/i.test(f.name)){
+  const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);
+  const isImg=(f.type&&f.type.startsWith('image/'))||/\.(png|jpe?g|webp|gif|heic|heif)$/i.test(f.name);
+  const isTxt=(f.type&&f.type.startsWith('text'))||/\.txt$/i.test(f.name);
+  if(!isPdf&&!isImg&&!isTxt){showError('Filtypen stöds inte. Välj en PDF, en bild (JPG/PNG) eller en textfil (.txt) – eller klistra in texten direkt.');mError('type','input');return;}
+  if(isTxt){
     G.readAsText(f).then(t=>{
       if(!fresh())return;
       pendingFile=null;wsF.file=null;methodNow=kind==='camera'?'camera':'file';

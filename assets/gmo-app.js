@@ -12,7 +12,7 @@
 
   var INTRO = {
     free: {
-      h1: 'Syna hantverkarofferten innan du säger ja.',
+      h1: 'Syna hantverkarofferten innan du säger ja',
       lead: 'Lägg in offerten som ligger i mejlen eller på köksbordet. Se om timmar, moms och ROT stämmer – och få färdiga frågor att skicka.',
       facts: [
         'Gratis för 1 offert utan konto',
@@ -21,7 +21,7 @@
       ]
     },
     compare: {
-      h1: 'Jämför 2–4 hantverkarofferter sida vid sida.',
+      h1: 'Jämför 2–4 hantverkarofferter sida vid sida',
       lead: 'För dig som tagit in flera offerter på samma jobb. Se direkt vad som skiljer i omfattning, pris, moms, ROT och villkor.',
       facts: [
         '49 kr totalt inkl. moms · engångsköp utan prenumeration',
@@ -30,7 +30,7 @@
       ]
     },
     check: {
-      h1: 'Kontrollera din egen offert före utskick.',
+      h1: 'Kontrollera din egen offert före utskick',
       lead: 'För dig som skriver offert och vill fånga otydligheter i moms, ROT-underlag, pristyp och omfattning innan kunden ser den.',
       facts: [
         '49 kr inkl. moms · engångsköp',
@@ -68,6 +68,7 @@
       el('nav', { class: 'gmo-nav', 'aria-label': 'Huvudmeny' },
         el('a', { href: '/timpris-hantverkare/', text: 'Timpris' }),
         el('a', { href: '/rot-avdrag/', text: 'ROT' }),
+        el('a', { href: '/faktura-hogre-an-offert/', text: 'Faktura' }),
         el('a', { href: '/vanliga-fel-i-hantverkaroffert/', text: 'Offertfällor' }),
         el('a', { href: '/checklista-hantverkaroffert/', text: 'Checklista' }),
         el('a', { href: '/faq/', text: 'Frågor', target: '_blank', rel: 'noopener noreferrer' })
@@ -140,13 +141,12 @@
       el('p', { class: 'lead', id: 'lead' }),
       el('ul', { class: 'intro-facts', id: 'intro-facts' })
     );
-    var stage = el('div', { class: 'hero-stage', id: 'hero-stage' }, intro, buildHeroSheet('hero-sheet'));
+    var stage = el('div', { class: 'hero-stage is-single', id: 'hero-stage' }, intro);
     app.appendChild(stage);
     app.appendChild(buildTaskTabs());
     app.appendChild(el('div', { id: 'gmo-notice', class: 'warnbox hidden', role: 'status', 'aria-live': 'polite' }));
     app.appendChild(el('div', { id: 'chooser', class: 'hidden' }));
     app.appendChild(el('div', { id: 'task-root' }));
-    app.appendChild(el('div', { class: 'mobile-sheet-slot', id: 'mobile-sheet-slot' }, buildHeroSheet('hero-sheet-mobile')));
   }
 
   function setIntro(name) {
@@ -162,12 +162,6 @@
       d.facts.forEach(function (txt) { facts.appendChild(el('li', { text: txt })); });
     }
     var isFree = (key === 'free');
-    var sheet = $('hero-sheet');
-    if (sheet) sheet.hidden = !isFree;
-    var mslot = $('mobile-sheet-slot');
-    if (mslot) mslot.hidden = !isFree;
-    var stage = $('hero-stage');
-    if (stage) stage.classList.toggle('is-single', !isFree);
     // Håll canonical, snabbkoll och yttre #ftbuy i synk även vid SPA-byte med eget utkast.
     var quick = document.getElementById('snabbkoll');
     if (quick) quick.hidden = !isFree;

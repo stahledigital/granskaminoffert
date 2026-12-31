@@ -170,8 +170,8 @@
   G.setBusy = function (on, why) { if (on) { G.busy.n++; G.busy.why = why || G.busy.why; } else { G.busy.n = Math.max(0, G.busy.n - 1); if (!G.busy.n) G.busy.why = ''; } };
 
   var TITLES = {
-    none: 'Granska din hantverkaroffert gratis | Granska min offert',
-    free: 'Granska din hantverkaroffert gratis | Granska min offert',
+    none: 'Granska hantverkaroffert gratis | Granska min offert',
+    free: 'Granska hantverkaroffert gratis | Granska min offert',
     compare: 'Jämför 2–4 hantverkarofferter sida vid sida | Granska min offert',
     check: 'Förkontrollera din egen offert före utskick | Granska min offert'
   };
@@ -226,8 +226,8 @@
   };
 
   window.addEventListener('popstate', function () {
-    // Ankar inom sidan (t.ex. #om) är inte uppgiftsbyten: en ankarnavigering på rotsidan lämnar aktuell uppgift orörd.
-    if (location.pathname.replace(/\/index\.html$/, '/') === '/' && location.hash && !/(^|[#&])gratis(&|$)/.test(location.hash)) return;
+    // Ankar inom sidan (t.ex. #om eller #snabbkoll) på startsidan är inte uppgiftsbyten när vi redan är på free.
+    if (cur.name === 'free' && location.pathname.replace(/\/index\.html$/, '/') === '/' && location.hash && !/(^|[#&])gratis(&|$)/.test(location.hash)) return;
     G.go(routeOf(location), { reason: 'history', force: false });
   });
 

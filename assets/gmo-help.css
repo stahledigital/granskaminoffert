@@ -1,11 +1,11 @@
-/* Hjälp & FAQ – v34 (noll sidoscroll på 390 px, sammanhållet vitt ark i stället för 11 separata kort) */
-.faq-wrap{max-width:860px;margin:auto}
-.faq-intro{padding:26px 0 20px;color:var(--board-ink)}
-.faq-intro h1{font-family:'Familjen Grotesk','Source Sans 3',sans-serif;font-weight:700;font-size:clamp(28px,4.8vw,42px);line-height:1.08;margin:0 0 10px;color:var(--board-ink);letter-spacing:-.025em}
-.faq-intro .lead{font-size:17.5px;color:var(--board-ink2);max-width:56ch;margin:0;line-height:1.5}
-.faq-topics{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
-.faq-topics a{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--board-line);border-radius:var(--radius);padding:6px 12px;font-size:14px;font-weight:500;text-decoration:none;background:var(--board-2);color:var(--board-ink)}
-.faq-topics a:hover{border-color:var(--mark)}
+/* Hjälp & FAQ – v38 (exakt samma 980 px bredd och sidhuvudshöjd som övriga sidor) */
+.faq-wrap{max-width:980px;margin:0 auto}
+.faq-intro{padding:24px 0 20px;color:var(--board-ink)}
+.faq-intro h1{font-family:'Familjen Grotesk','Source Sans 3',sans-serif;font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.08;margin:0 0 10px;color:var(--board-ink);letter-spacing:-.025em}
+.faq-intro .lead{font-size:17px;color:var(--board-ink2);max-width:60ch;margin:0;line-height:1.5}
+.faq-topics{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.faq-topics a{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--line-strong);border-radius:var(--radius);padding:6px 12px;font-size:14px;font-weight:600;text-decoration:none;background:var(--paper-soft);color:var(--ink)}
+.faq-topics a:hover{border-color:var(--action);background:#ebf0f5;color:var(--action)}
 
 .faq-sheet{background:var(--paper);color:var(--ink);border:1px solid #c5cfd9;border-radius:var(--radius);padding:8px 24px 16px}
 @media (max-width:520px){.faq-sheet{padding:6px 14px 14px}}

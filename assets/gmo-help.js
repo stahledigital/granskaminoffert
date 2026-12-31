@@ -26,16 +26,33 @@
       if (!question.open && stage.querySelector('iframe')) stage.replaceChildren.apply(stage, preview);
     });
   });
-  function openLinkedQuestion() {
-    var id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  function openLinkedQuestion(moveFocus, explicitId) {
+    var id = explicitId;
+    if (!id) {
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    }
     if (!id) return;
     var target = document.getElementById(id);
-    if (target && target.matches('details.faq-question')) {
+    if (!target) return;
+    if (target.matches('details.faq-question')) {
       target.open = true;
       target.scrollIntoView({ block: 'start' });
+      if (moveFocus) {
+        var sum = target.querySelector('summary');
+        if (sum) try { sum.focus({ preventScroll: true }); } catch (_) {}
+      }
+    } else if (moveFocus) {
+      target.scrollIntoView({ block: 'start' });
+      target.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (_) {}
     }
   }
-  addEventListener('hashchange', openLinkedQuestion);
-  openLinkedQuestion();
+  document.querySelectorAll('.faq-topics a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var hash = a.getAttribute('href');
+      if (hash && hash.length > 1) openLinkedQuestion(true, hash.slice(1));
+    });
+  });
+  addEventListener('hashchange', function () { openLinkedQuestion(true); });
+  openLinkedQuestion(false);
 })();
