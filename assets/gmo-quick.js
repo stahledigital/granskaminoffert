@@ -1,10 +1,10 @@
-/* Snabbkoll: Timpris, projektpris och ROT 2027 (gmo-v34 – reviderad efter Claude & Codex)
+/* Snabbkoll: Timpris, projektpris och ROT 2027 (gmo-v35)
    - Badrum följer riktiga regelmotorn (4–6 m²: 185 000–225 000 kr; utanför: avstår).
    - Fasadmålning pausad tills källans momsbas rättas i delad referens.
    - Alla länkar till Materialräknaren verifierade HTTP 200 (/trall, /kakel-klinker, /takpannor, /farg).
    - Exakt kron-summering (toPay = labor - rot), heltal för fönster, bevarade timmar vid yrkesbyte.
-   - Eget ROT-läge med direktfält för arbetskostnad + val för värmepumpsschablon (35 % / 30 %).
-   - Delbar URL (?yrke=...&pris=...&tim=... / ?arbete=...) och knapp "Kopiera länk". */
+   - Eget ROT-läge: arbetskostnad direkt eller värmepumpsschablon (35 % / 30 %), utan blandat ROT/RUT-justeringsfält.
+   - Belopp nollställs vid byte av projekt så fel prisgrund aldrig hänger kvar. */
 (function(){
 'use strict';
 
@@ -41,13 +41,10 @@ function init(){
   if(!host) return;
 
   const onlyMode = host.dataset.mode || 'both'; // 'both' | 'hourly' | 'rot' | 'project'
-  const qp = new URLSearchParams(location.search);
 
   // ---- Eget direkt-läge för ROT-sidan (arbetskostnad direkt eller värmepumpsschablon) ----
   if(onlyMode === 'rot'){
-    let rotType = qp.get('typ') === 'vp35' || qp.get('typ') === 'vp30' ? qp.get('typ') : 'arbete';
-    const defAmt = Number(qp.get('belopp')) > 0 ? Number(qp.get('belopp')) : 45000;
-    const defOwn = qp.get('agare') === '2' ? '2' : '1';
+    let rotType = 'arbete';
 
     host.innerHTML = `
       <div class="quick-head">
@@ -56,29 +53,24 @@ function init(){
           <p>${host.dataset.sub || 'Skriv in arbetskostnaden från offerten (eller totalpriset vid värmepump på fast totalentreprenad).'}</p>
         </div>
         <div class="quick-mode" role="group" aria-label="Typ av ROT-uträkning">
-          <button type="button" id="rt-arb" aria-pressed="${rotType==='arbete'}">Arbetskostnad</button>
-          <button type="button" id="rt-vp35" aria-pressed="${rotType==='vp35'}">Bergvärme (35&nbsp;%)</button>
-          <button type="button" id="rt-vp30" aria-pressed="${rotType==='vp30'}">Luftvärmepump (30&nbsp;%)</button>
+          <button type="button" id="rt-arb" aria-pressed="true">Arbetskostnad</button>
+          <button type="button" id="rt-vp35" aria-pressed="false">Bergvärme (35&nbsp;%)</button>
+          <button type="button" id="rt-vp30" aria-pressed="false">Luftvärmepump (30&nbsp;%)</button>
         </div>
       </div>
       <div class="quick-inputs">
         <div class="qfield">
-          <label for="rt-amt" id="rt-amt-lbl">${rotType==='arbete'?'Arbetskostnad (kr inkl. moms)':'Totalpris värmepump (kr inkl. moms)'}</label>
-          <input type="number" id="rt-amt" min="1" max="5000000" step="100" value="${defAmt}" inputmode="numeric">
-          <span class="qhint" id="rt-amt-hint">${rotType==='arbete'?'Endast arbete – inte material eller resor':'Avser fast totalpris i småhus'}</span>
+          <label for="rt-amt" id="rt-amt-lbl">Arbetskostnad (kr inkl. moms)</label>
+          <input type="number" id="rt-amt" min="1" max="5000000" step="100" value="50000" inputmode="numeric">
+          <span class="qhint" id="rt-amt-hint">Endast arbete – inte material eller resor</span>
         </div>
         <div class="qfield">
           <label for="rt-owners">Delägare som söker ROT</label>
           <select id="rt-owners">
-            <option value="1" ${defOwn==='1'?'selected':''}>1 person (högst 50 000 kr/år)</option>
-            <option value="2" ${defOwn==='2'?'selected':''}>2 personer (högst 100 000 kr/år)</option>
+            <option value="1" selected>1 person (högst 50 000 kr/år)</option>
+            <option value="2">2 personer (högst 100 000 kr/år)</option>
           </select>
-          <span class="qhint">Förutsätter fullt kvarvarande utrymme</span>
-        </div>
-        <div class="qfield">
-          <label for="rt-used">Redan använt ROT/RUT i år (valfritt)</label>
-          <input type="number" id="rt-used" min="0" max="150000" step="500" value="0" inputmode="numeric">
-          <span class="qhint">ROT och RUT delar tak på 75 000 kr/person</span>
+          <span class="qhint">Förutsätter fullt kvarvarande ROT- och RUT-utrymme</span>
         </div>
       </div>
       <div class="quick-out" id="qk-out" aria-live="polite"></div>
@@ -88,8 +80,6 @@ function init(){
     function renderRot(){
       const amt = parsePos($('rt-amt').value);
       const owners = $('rt-owners').value === '2' ? 2 : 1;
-      const usedRaw = Number($('rt-used').value) || 0;
-      const used = Math.max(0, Math.round(usedRaw));
 
       if(amt === null || Number.isNaN(amt)){
         $('qk-out').innerHTML = '<p class="qverdict">Fyll i ett belopp större än 0 kr för att räkna ut preliminärt ROT-avdrag.</p>';
@@ -100,11 +90,9 @@ function init(){
       const laborBase = Math.round(total * share);
       const rawRot = Math.round(laborBase * 0.30);
       const maxRotCap = owners * 50000;
-      const maxCombinedLeft = Math.max(0, owners * 75000 - used);
-      const effectiveCap = Math.min(maxRotCap, maxCombinedLeft);
-      const rot = Math.min(rawRot, effectiveCap);
+      const rot = Math.min(rawRot, maxRotCap);
       const toPay = total - rot;
-      const hitCap = rawRot > effectiveCap;
+      const hitCap = rawRot > maxRotCap;
 
       $('qk-out').innerHTML = `
         <table class="qrot-ledger" aria-label="Preliminär ROT-uträkning">
@@ -114,21 +102,13 @@ function init(){
           <tr><td>Högsta möjliga ROT-avdrag (30&nbsp;% på arbete)</td><td>−${kr(rot)}</td></tr>
           <tr class="qrot-total"><td>Att betala efter ROT</td><td>${kr(toPay)}</td></tr>
         </table>
-        ${hitCap ? `<p class="qrot-cap">Avdraget begränsas av återstående tak (${kr(effectiveCap)}). Utan tak hade 30&nbsp;% blivit ${kr(rawRot)}.</p>` : ''}
-        <p class="qrot-note">Högsta teoretiska avdrag enligt Skatteverkets regler (kontrollerat 2026-12-31), förutsatt att arbetet och bostaden uppfyller villkoren och att tillräcklig skatt finns att räkna av.</p>
+        ${hitCap ? `<p class="qrot-cap">Avdraget når ROT-taket på ${kr(maxRotCap)} för ${owners===2?'2 delägare':'1 person'} (30&nbsp;% hade annars varit ${kr(rawRot)}).</p>` : ''}
+        <p class="qrot-note">Högsta teoretiska avdrag enligt Skatteverkets regler (kontrollerat 2026-12-31), förutsatt att du har fullt ROT- och RUT-utrymme kvar och tillräcklig skatt att räkna av. Ditt exakta kvarvarande utrymme ser du i Skatteverkets e-tjänst Mina skattereduktioner.</p>
         <div class="quick-bridge">
-          <button type="button" class="quick-share" id="rt-share">Kopiera länk till uträkningen</button>
+          <span>Har du fått en offert med ROT?</span>
           <a href="/">Kontrollera ROT i din riktiga offert gratis</a>
         </div>
       `;
-      const sb = $('rt-share');
-      if(sb) sb.addEventListener('click', () => {
-        const u = new URL(location.href);
-        u.searchParams.set('typ', rotType);
-        u.searchParams.set('belopp', String(total));
-        u.searchParams.set('agare', String(owners));
-        navigator.clipboard?.writeText(u.toString()).then(() => { sb.textContent = 'Länk kopierad'; setTimeout(() => sb.textContent = 'Kopiera länk till uträkningen', 2000); }).catch(() => {});
-      });
     }
 
     [['rt-arb','arbete'],['rt-vp35','vp35'],['rt-vp30','vp30']].forEach(([id, val]) => {
@@ -140,21 +120,17 @@ function init(){
         renderRot();
       });
     });
-    ['rt-amt','rt-owners','rt-used'].forEach(id => $(id).addEventListener('input', renderRot));
+    ['rt-amt','rt-owners'].forEach(id => $(id).addEventListener('input', renderRot));
     renderRot();
     return;
   }
 
   // ---- Startsidan & Timprissidan ----
-  let mode = onlyMode === 'project' ? 'project' : (qp.get('lage') === 'projekt' && onlyMode === 'both' ? 'project' : 'hourly');
-  let trade = HOURLY[qp.get('yrke')] ? qp.get('yrke') : 'snickare';
-  let proj = PROJECTS[qp.get('jobb')] ? qp.get('jobb') : 'altan';
-  let userEditedHours = Boolean(qp.get('tim'));
-  let userEditedRate = Boolean(qp.get('pris'));
-
-  const initRate = Number(qp.get('pris')) > 0 ? Number(qp.get('pris')) : HOURLY[trade].defRate;
-  const initHours = Number(qp.get('tim')) > 0 ? Number(qp.get('tim')) : HOURLY[trade].defHours;
-  const initOwners = qp.get('agare') === '2' ? '2' : '1';
+  let mode = onlyMode === 'project' ? 'project' : 'hourly';
+  let trade = 'snickare';
+  let proj = 'altan';
+  let userEditedHours = false;
+  let userEditedRate = false;
 
   const heading = host.dataset.title || (onlyMode === 'hourly' ? 'Testa timpriset i din offert' : 'Snabbkoll på timpris, projektpris och ROT');
   const sub = host.dataset.sub || 'Räknas lokalt i din webbläsare utan filuppladdning. Förifyllda siffror är ett räkneexempel – byt till dina egna.';
@@ -179,19 +155,19 @@ function init(){
       <div class="quick-inputs">
         <div class="qfield">
           <label for="qk-rate">Timpris (kr/h inkl. moms)</label>
-          <input type="number" id="qk-rate" min="100" max="5000" step="10" value="${initRate}" inputmode="numeric">
+          <input type="number" id="qk-rate" min="100" max="5000" step="10" value="${HOURLY[trade].defRate}" inputmode="numeric">
           <span class="qhint">Inklusive moms, före ROT</span>
         </div>
         <div class="qfield">
           <label for="qk-hours">Antal arbetstimmar</label>
-          <input type="number" id="qk-hours" min="0.5" max="2000" step="0.5" value="${initHours}" inputmode="decimal">
+          <input type="number" id="qk-hours" min="0.5" max="2000" step="0.5" value="${HOURLY[trade].defHours}" inputmode="decimal">
           <span class="qhint">Underlag för ROT-raden</span>
         </div>
         <div class="qfield">
           <label for="qk-owners">Delägare som söker ROT</label>
           <select id="qk-owners">
-            <option value="1" ${initOwners==='1'?'selected':''}>1 person (max 50 000 kr/år)</option>
-            <option value="2" ${initOwners==='2'?'selected':''}>2 personer (max 100 000 kr/år)</option>
+            <option value="1" selected>1 person (max 50 000 kr/år)</option>
+            <option value="2">2 personer (max 100 000 kr/år)</option>
           </select>
           <span class="qhint">Högst 30 %, fullt utrymme antas</span>
         </div>
@@ -226,18 +202,6 @@ function init(){
 
   const $ = id => document.getElementById(id);
   const out = $('qk-out');
-
-  function shareButton(params){
-    return `<button type="button" class="quick-share" id="qk-share" data-q="${params}">Kopiera länk till uträkningen</button>`;
-  }
-  function bindShare(){
-    const b = $('qk-share');
-    if(!b) return;
-    b.addEventListener('click', () => {
-      const u = new URL(location.origin + location.pathname + '?' + b.dataset.q);
-      navigator.clipboard?.writeText(u.toString()).then(() => { b.textContent = 'Länk kopierad'; setTimeout(() => b.textContent = 'Kopiera länk till uträkningen', 2000); }).catch(() => {});
-    });
-  }
 
   function renderHourly(){
     const d = HOURLY[trade];
@@ -277,7 +241,6 @@ function init(){
     const toPay = labor - rot;
     const hitCap = rawRot > cap;
     const onRoot = location.pathname === '/';
-    const qStr = new URLSearchParams({ yrke: trade, pris: String(Math.round(rate)), tim: hasH ? String(hours) : '', agare: String(owners) }).toString();
 
     out.innerHTML = `
       <div class="qmeter-top">
@@ -301,11 +264,10 @@ function init(){
       ${hitCap ? `<p class="qrot-cap">Avdraget når taket på ${kr(cap)} för ${owners===2?'2 delägare':'1 person'} (30&nbsp;% hade annars varit ${kr(rawRot)}). Material och resor ger inte ROT.</p>` : ''}
       <p class="qrot-note">Högsta teoretiska avdrag under förutsättning att villkoren är uppfyllda och hela ROT/RUT-utrymmet finns kvar.</p>` : '<p class="qrot-note">Fyll i antal arbetstimmar för att räkna ut preliminärt ROT-avdrag.</p>'}
       <div class="quick-bridge">
-        ${shareButton(qStr)}
+        <span>Vill du kontrollera hela offerten – moms, summering och villkor?</span>
         <a href="${onRoot ? '#app' : '/'}">${onRoot ? 'Lägg in offerten högst upp' : 'Granska din offert gratis'}</a>
       </div>
     `;
-    bindShare();
   }
 
   function renderProject(){
@@ -325,7 +287,6 @@ function init(){
     }
     const qty = isFixed ? 1 : rawQty;
 
-    // Omfångskontroll (t.ex. badrum 4–6 m², exakt samma princip som regelmotorn i v149)
     if(Array.isArray(d.scopeArea) && (qty < d.scopeArea[0] || qty > d.scopeArea[1])){
       out.innerHTML = `
         <div class="qmeter-top"><span class="qstatus info">Kan inte bedömas för ${qty}&nbsp;m²</span></div>
@@ -358,7 +319,6 @@ function init(){
     const mrBridge = d.mrUrl
       ? `<div class="quick-bridge"><span>Vill du se normal materialåtgång? (Du fyller i dina mått på nytt i räknaren.)</span><a href="${d.mrUrl}" rel="noopener">${d.mrTxt}</a></div>`
       : '';
-    const qStr = new URLSearchParams({ lage: 'projekt', jobb: proj }).toString();
 
     out.innerHTML = `
       <div class="qmeter-top">
@@ -375,14 +335,13 @@ function init(){
       <p class="qverdict">${verdict}<small>Källa: ${d.src}. Publika prisguider redovisar sällan metod – se spannet som grov referens.</small></p>
       ${mrBridge}
       <div class="quick-bridge">
-        ${shareButton(qStr)}
+        <span>Vill du kontrollera hela offerten – moms, summering och villkor?</span>
         <a href="${onRoot ? '#app' : '/'}">${onRoot ? 'Lägg in offerten högst upp' : 'Granska din offert gratis'}</a>
       </div>
     `;
-    bindShare();
   }
 
-  function syncProjectFields(){
+  function syncProjectFields(resetTotal){
     const d = PROJECTS[proj];
     const fixed = d.unit === 'fast';
     $('qk-qty-wrap').classList.toggle('hidden', fixed);
@@ -391,6 +350,7 @@ function init(){
     $('qk-qty').value = d.defQty;
     $('qk-total-lbl').textContent = d.inputLbl;
     $('qk-pbasis').value = d.basis;
+    if(resetTotal) $('qk-total').value = '';
   }
 
   function setMode(m){
@@ -420,7 +380,7 @@ function init(){
     if(!b) return;
     proj = b.dataset.proj;
     $('qk-projects').querySelectorAll('[data-proj]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    syncProjectFields();
+    syncProjectFields(true);
     renderProject();
   });
 
@@ -429,7 +389,7 @@ function init(){
   $('qk-owners').addEventListener('input', renderHourly);
   ['qk-qty','qk-total'].forEach(id => $(id).addEventListener('input', renderProject));
 
-  if(mode === 'hourly') renderHourly(); else { syncProjectFields(); renderProject(); }
+  if(mode === 'hourly') renderHourly(); else { syncProjectFields(false); renderProject(); }
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

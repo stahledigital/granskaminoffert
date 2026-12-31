@@ -6,7 +6,7 @@ Utgivare: Ståhle Digital (https://stahledigital.se), Anders Ståhle. Kontakt: h
 
 Priser och funktioner (verifierat 2026-12-31):
 - **Granska 1 offert:** Gratis, inget konto (när gratispotten är öppen) – inkl. färdigt, sakligt frågemejl utan reklamsignatur och direktlänkar till F-skatt/Bolagsverket.
-- **Snabbkoll för pris & ROT 2027:** Gratis direkt på startsidan utan filuppladdning. Testa timpris för 5 yrken eller projektpris för 8 vanliga jobb med ROT-uträkning (30 %, 1 eller 2 delägare) och direktlänkar till materialåtgång i Materialräknaren för altan, badrum, takbyte och inomhusmålning.
+- **Snabbkoll för pris & ROT 2027:** Gratis direkt på startsidan utan filuppladdning. Testa timpris för 5 yrken (med preliminär ROT-uträkning 30 %, 1 eller 2 delägare) eller grova riktmärken för 8 vanliga projekt (före ROT), med direktlänkar till materialåtgång i Materialräknaren för altan, badrum, takbyte och inomhusmålning. Egen ROT-räknare direkt på arbetskostnad och värmepumpsschablon finns på `/rot-avdrag/`.
 - **Jämför 2–4 offerter:** 49 kr totalt inkl. moms (engångsköp, ingen prenumeration). Ställer två till fyra offerter för samma jobb sida vid sida i omfattning, pris, moms, ROT och villkor.
 
 Metod, lagring och gränser:

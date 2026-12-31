@@ -54,7 +54,7 @@ var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis
 <p>Granska min offert läser offerten med hjälp av AI (Anthropic Claude) och kontrollerar timmar, summering, moms och ROT med fasta regler i vår egen kod. Resultatet är ett beslutsstöd, inte juridisk rådgivning och ingen registerkontroll mot t.ex. Skatteverket.</p>
 <p>Offerten (foto, PDF eller text) skickas till Anthropic för analys. Anthropic behåller normalt in- och utdata i upp till 30 dagar enligt sin policy (eller längre om en förfrågan flaggas för säkerhetskontroll) – se <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" target="_blank" rel="noopener">Anthropics policy för dataretention</a>.</p>
 <p>Vi sparar inte själva offertfilen eller den inklistrade texten i vår egen infrastruktur. Svaret (som kan innehålla belopp, datum eller adress från offerten) och teknisk logg (inkl. IP-adress) sparas högst 24 timmar enbart för felsökning och raderas sedan automatiskt.</p>
-<p>Prisbilden räknas mot offentliga källor (SCB, Skatteverket, Konsumentverket och öppna prisundersökningar) – se <a href="/sa-granskar-vi-priser/">Så granskar vi priser</a>. Rutan för anonym prisstatistik är avbockad som standard.</p>
+<p>Prisbilden räknas mot offentliga källor (SCB, Skatteverket, Konsumentverket och öppna prisundersökningar) – se <a href="/sa-granskar-vi-priser/">Så granskar vi priser</a>. Rutan för anonym prisstatistik är avbockad som standard (sparas i upp till 730 dagar om du kryssar i den).</p>
 <p>Vi använder kakfri besöksmätning (Cloudflare Web Analytics). Läs mer i <a href="https://stahledigital.se/integritet" target="_blank" rel="noopener">Ståhle Digitals integritetspolicy</a>.</p>
 </div>
 </details>
@@ -90,10 +90,10 @@ const demoResult={
   calcCoverage:"checked",
   calcNote:"Kontrollerade 13 h × 490 kr = 6 370 kr mot angiven arbetssumma 8 370 kr (avvikelse +2 000 kr). Delposterna 8 370 + 1 180 + 300 + 0 summerar till 9 850 kr.",
   clarify:[
-    {key:"Pristyp saknas",text:"Offerten anger inte om 9 850 kr är fast pris, ungefärligt pris (får överskridas med högst 15 % om inget annat avtalats) eller löpande räkning."},
-    {key:"Tidplan / startdatum",text:"Inget startdatum eller beräknat färdigställande anges."},
-    {key:"ÄTA (ändringar och tillägg)",text:"Inget om hur tillkommande arbete prissätts eller godkänns."},
-    {key:"Försäkring / garanti",text:"Varken ansvarsförsäkring eller garanti på arbetet nämns."}
+    {key:"Pristyp",text:"Offerten anger inte om 9 850 kr är fast pris, ungefärligt pris (får överskridas med högst 15 % om inget annat avtalats, med undantag för avtalade pristillägg) eller löpande räkning."},
+    {key:"Startdatum",text:"Inget startdatum eller beräknat färdigställande anges."},
+    {key:"ÄTA",text:"Inget om hur tillkommande arbete prissätts eller godkänns."},
+    {key:"Garanti",text:"Varken ansvarsförsäkring eller garanti på arbetet nämns."}
   ],
   stated:[
     {key:"F-skatt & org.nr",text:"Organisationsnummer och F-skatt anges i offerten."},
@@ -104,9 +104,9 @@ const demoResult={
   price:{hourlyRateSek:490,totalSumSek:9850,rotDeducted:false,
     comment:"Timpris (490 kr/h) och totalsumma (9 850 kr inkl. moms) anges, men arbetsraden 8 370 kr stämmer inte med 13 h × 490 kr."},
   questions:[
-    "13 timmar à 490 kr blir 6 370 kr medan arbetsraden står på 8 370 kr – är det timantalet, timpriset eller arbetsbeloppet som blivit fel?",
-    "Är priset fast eller ungefärligt, och vilket startdatum gäller?",
-    "Hur prissätts eventuellt tilläggsarbete (ÄTA) om något oväntat dyker upp?",
+    "Vilket startdatum gäller, och när beräknas målningen vara klar?",
+    "Hur prissätts och godkänns eventuella ändringar och tillägg (ÄTA) om något oväntat dyker upp?",
+    "Har ni ansvarsförsäkring, och vilken garanti lämnar ni på arbetet?",
     "Kan ni dra av 30 % ROT på arbetskostnaden direkt på fakturan?"
   ],
   priceReport:{
@@ -114,7 +114,7 @@ const demoResult={
       {id:"arbetssumma",status:"fel",title:"Timmar × timpris",text:"13 timmar × 490 kr = 6 370 kr, men arbetsraden anger 8 370 kr (avvikelse +2 000 kr).",source:""},
       {id:"moms",status:"ok",title:"Moms",text:"Priserna anges inklusive moms, konsekvent.",source:""},
       {id:"summa",status:"ok",title:"Summering",text:"Raderna 8 370 + 1 180 + 300 + 0 kr summerar till 9 850 kr, men utgår från arbetsraden ovan som avviker med 2 000 kr.",source:""},
-      {id:"pristyp",status:"flagga",title:"Pristyp",text:"Offerten anger inte om priset är fast, ungefärligt eller löpande. Ett ungefärligt pris får överskridas med högst 15 % om inte annat avtalats; ett löpande pris har inget tak.",source:"Konsumentverket, Anlita hantverkare, 2026"}
+      {id:"pristyp",status:"flagga",title:"Pristyp",text:"Offerten anger inte om priset är fast, ungefärligt eller löpande. Ett ungefärligt pris får överskridas med högst 15 % om inte annat avtalats (utöver rätt till pristillägg enligt 38 § konsumenttjänstlagen); ett löpande pris har inget tak.",source:"Konsumentverket, Anlita hantverkare, 2026"}
     ],
     compared:[
       {id:"tim_malare",mode:"inom",title:"Marknad – timpris målare",text:"Timpriset 490 kr per timme inkl. moms ligger inom referensintervallet för målare (480–750 kr/h inkl. moms; Hantverkskollen 2026, SCB lönestatistik 2025).",source:"Hantverkskollen 2026, SCB lönestatistik 2025"}

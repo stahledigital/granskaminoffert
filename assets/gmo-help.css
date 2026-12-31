@@ -41,5 +41,8 @@
 .faq-next{border:1px solid var(--board-line);padding:18px 20px;background:var(--board-2);border-radius:var(--radius);margin-top:28px;color:var(--board-ink)}
 .faq-next p{font-size:16px;line-height:1.7;margin:0;color:var(--board-ink2)}
 .faq-next a{color:var(--board-ink)}
+.faq-footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--board-line);font-size:13.5px;color:var(--board-ink2);line-height:1.55}
+.faq-footer p{margin:0 0 6px;color:var(--board-ink2)}
+.faq-footer a{color:var(--board-ink)}
 .faq-skip{position:absolute;left:16px;top:-100px;background:var(--mark);color:var(--ink);padding:10px;z-index:10;font-weight:700}
 .faq-skip:focus{top:8px}

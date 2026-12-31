@@ -463,13 +463,17 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 }
 .quick-head h2{margin:0 0 4px;font-family:'Familjen Grotesk','Source Sans 3',sans-serif;font-size:22px;line-height:1.15;color:var(--ink)}
 .quick-head p{margin:0;color:var(--ink2);font-size:15px}
-.quick-mode{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden}
+.quick-mode{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;max-width:100%}
 .quick-mode button{
   border:0;background:#fff;color:var(--ink2);padding:8px 14px;min-height:38px;cursor:pointer;
   font:600 14px/1.2 'Source Sans 3',sans-serif;border-right:1px solid var(--line-strong);
 }
 .quick-mode button:last-child{border-right:0}
 .quick-mode button[aria-pressed="true"]{background:var(--action);color:#fff}
+@media (max-width:520px){
+  .quick-mode{display:flex;width:100%}
+  .quick-mode button{flex:1 1 auto;padding:8px 8px;font-size:13px;line-height:1.25}
+}
 
 .quick-choices{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
 .quick-choice{
@@ -479,7 +483,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 }
 .quick-choice[aria-pressed="true"]{background:var(--action);border-color:var(--action);color:#fff}
 
-.quick-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.quick-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 16px}
 @media (max-width:640px){.quick-inputs{grid-template-columns:1fr}}
 .qfield label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 5px}
 .qfield input,.qfield select{
@@ -544,7 +548,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app:not([data-task="free"]) #task-root footer a,
 #app:not([data-task="free"]) #task-root .hint a{color:var(--board-ink)}
 
-/* Inuti vita papperskort: alltid krispigt mörkt bläck (högre specificitet än #task-root h2/.hint) */
+/* Inuti vita papperskort och utfällbara rutor: alltid krispigt mörkt bläck */
 #app:not([data-task="free"]) #task-root .card,
 #app:not([data-task="free"]) #task-root .valuecard,
 #app:not([data-task="free"]) #task-root .receipt,
@@ -557,22 +561,44 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app:not([data-task="free"]) #task-root .card h2,
 #app:not([data-task="free"]) #task-root .valuecard h2,
 #app:not([data-task="free"]) #task-root .receipt h2,
+#app:not([data-task="free"]) #task-root details h2,
 #app:not([data-task="free"]) #task-root .card h3,
 #app:not([data-task="free"]) #task-root .valuecard h3,
-#app:not([data-task="free"]) #task-root .card h4{color:var(--ink);margin:0 0 8px}
+#app:not([data-task="free"]) #task-root details h3,
+#app:not([data-task="free"]) #task-root .card h4,
+#app:not([data-task="free"]) #task-root details h4{color:var(--ink);margin:0 0 8px}
 #app:not([data-task="free"]) #task-root .card .hint,
 #app:not([data-task="free"]) #task-root .valuecard .hint,
-#app:not([data-task="free"]) #task-root .receipt .hint{color:var(--ink2)}
+#app:not([data-task="free"]) #task-root .receipt .hint,
+#app:not([data-task="free"]) #task-root details .hint{color:var(--ink2)}
 #app:not([data-task="free"]) #task-root .card a,
 #app:not([data-task="free"]) #task-root .valuecard a,
-#app:not([data-task="free"]) #task-root .receipt a{color:var(--action)}
+#app:not([data-task="free"]) #task-root .receipt a,
+#app:not([data-task="free"]) #task-root details a{color:var(--action)}
 #app:not([data-task="free"]) #task-root .card .btn,
-#app:not([data-task="free"]) #task-root .valuecard .btn{color:var(--action-ink)}
+#app:not([data-task="free"]) #task-root .valuecard .btn,
+#app:not([data-task="free"]) #task-root details .btn{color:var(--action-ink)}
+#app:not([data-task="free"]) #task-root .btn.sec,
+#app:not([data-task="free"]) #task-root .btn.ghost,
+#app:not([data-task="free"]) #task-root .hint a.btn.ghost,
 #app:not([data-task="free"]) #task-root .card .btn.sec,
 #app:not([data-task="free"]) #task-root .card .btn.ghost,
 #app:not([data-task="free"]) #task-root .valuecard .btn.sec,
-#app:not([data-task="free"]) #task-root .valuecard .btn.ghost{color:var(--ink)}
+#app:not([data-task="free"]) #task-root .valuecard .btn.ghost{background:#ffffff;border-color:var(--line-strong);color:var(--ink)}
 #app:not([data-task="free"]) #task-root .card.acc{border-top:3px solid var(--action)}
+
+/* Knappar och fokus direkt på det mörkblå ritningsbrädet: varm överstrykningsgul (#faebb3) med mörkt bläck (~14,7:1) */
+#app:not([data-task="free"]) .seg button[aria-pressed="true"],
+#app:not([data-task="free"]) #task-root .btn:not(.sec):not(.ghost):not(:is(.card,.valuecard,.receipt,details,.exview,.err,.warnbox,.okbox) *),
+#app[data-task="free"] #res>.alt>.btn.acc{
+  background:var(--mark);border-color:var(--mark);color:var(--ink);
+}
+#app:not([data-task="free"]) .seg button[aria-pressed="true"]:hover,
+#app:not([data-task="free"]) #task-root .btn:not(.sec):not(.ghost):not(:is(.card,.valuecard,.receipt,details,.exview,.err,.warnbox,.okbox) *):hover,
+#app[data-task="free"] #res>.alt>.btn.acc:hover{
+  background:#f2dc8a;border-color:#f2dc8a;color:var(--ink);
+}
+#task-root :focus-visible{outline:2.5px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px var(--board)}
 
 #app:not([data-task="free"]) input[type=file]{display:block;width:100%;max-width:100%;padding:14px 12px;border:1.5px dashed var(--line-strong);border-radius:var(--radius);background:var(--paper-soft);color:var(--ink2);font:15px 'Source Sans 3',sans-serif;cursor:pointer}
 #app:not([data-task="free"]) input[type=file]::file-selector-button{font:600 14px 'Source Sans 3',sans-serif;background:var(--action);color:#fff;border:0;border-radius:var(--radius);padding:8px 14px;min-height:38px;margin-right:12px;cursor:pointer}
@@ -592,8 +618,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app:not([data-task="free"]) .err{background:var(--badsoft);color:var(--ink);border:1px solid var(--bad);border-radius:var(--radius);padding:10px 12px;margin:10px 0;font-size:15px}
 #app:not([data-task="free"]) .okbox{background:var(--oksoft);color:var(--ink);border:1px solid var(--ok);border-radius:var(--radius);padding:10px 12px;margin:10px 0}
 #app:not([data-task="free"]) .warnbox{background:var(--warnsoft);color:var(--ink);border:1px solid var(--warn);border-radius:var(--radius);padding:10px 12px;margin:10px 0}
-#app:not([data-task="free"]) .chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;color:var(--ink)}
-#app:not([data-task="free"]) .chk input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--action)}
+#app:not([data-task="free"]) .chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;color:inherit}
+#app:not([data-task="free"]) .chk input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--mark)}
 #app:not([data-task="free"]) .price{font-family:'Familjen Grotesk','Source Sans 3',sans-serif;font-size:40px;line-height:1;font-weight:700;color:var(--ink)}
 #app:not([data-task="free"]) .price small{display:block;font-family:'Source Sans 3',sans-serif;font-size:15px;font-weight:400;color:var(--ink2);margin-top:4px}
 #app:not([data-task="free"]) .valuecard .vprice{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)}
@@ -605,6 +631,11 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app:not([data-task="free"]) .morebox>summary{font-size:16.5px}
 #app:not([data-task="free"]) .exview{margin:14px 0 0;border:1px solid var(--line-strong);padding:14px;background:#fff;color:var(--ink)}
 #app:not([data-task="free"]) .exview .extag{display:inline-block;font-size:12px;font-weight:700;background:var(--mark);color:var(--ink);padding:2px 8px;margin-bottom:8px}
+#app:not([data-task="free"]) .exview .exnote{color:var(--ink2);font-size:14px;margin:10px 0 0}
+#app:not([data-task="free"]) .exview .exq{margin:8px 0 0;padding-left:20px;font-size:15px;color:var(--ink)}
+#app:not([data-task="free"]) .exview .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.srconly-cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.cdraft{margin-top:14px}
 
 /* Köprapportens tabeller, kolumnhuvuden och celler (återställd kontrast & struktur) */
 #app:not([data-task="free"]) .cmpwrap{margin:8px 0}
@@ -675,7 +706,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app:not([data-task="free"]) .pickbar{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
 #app:not([data-task="free"]) .pickbar .hint,#app:not([data-task="free"]) .sortbar .hint{flex-basis:100%;margin:0}
 #app:not([data-task="free"]) .sortbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
-#app:not([data-task="free"]) .sortbar label{font-weight:600;color:var(--ink)}
+#app:not([data-task="free"]) .sortbar label{font-weight:600;color:inherit}
 #app:not([data-task="free"]) .sortbar select,#app:not([data-task="free"]) .pickbar select{font:16px 'Source Sans 3',sans-serif;min-height:42px;padding:8px 10px;border:1px solid var(--fl);border-radius:var(--radius);background:#fff;color:var(--ink);max-width:100%;width:auto}
 @media (max-width:720px){
   #app:not([data-task="free"]) .pickbar{display:flex}
@@ -737,6 +768,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .doc-body strong,.doc-body b{color:var(--ink)}
 .doc-body .box{border:1px solid var(--line-strong);background:var(--paper-soft);padding:14px 18px;margin:20px 0;border-radius:var(--radius)}
 .doc-body .box p{margin:4px 0;color:var(--ink)}
+.doc-cta-row{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
 .doc-body .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line)}
 .doc-body table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 .doc-body th,.doc-body td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
