@@ -762,7 +762,11 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
   padding:28px 32px 32px;
 }
 @media (max-width:560px){.doc-sheet{padding:20px 16px 24px}}
-.doc-sheet a{color:var(--action)}
+.doc-sheet a,.gmo-editorial .doc-sheet a{color:var(--action)}
+.doc-sheet a:hover,.gmo-editorial .doc-sheet a:hover{color:var(--action-hover)}
+.gmo-editorial .doc-sheet,.gmo-editorial .doc-sheet h2,.gmo-editorial .doc-sheet h3,.gmo-editorial .doc-sheet strong,.gmo-editorial .doc-sheet b{color:var(--ink)}
+.gmo-editorial .doc-sheet p,.gmo-editorial .doc-sheet li,.gmo-editorial .doc-sheet td{color:var(--ink2)}
+.gmo-editorial .doc-sheet th,.gmo-editorial .doc-sheet td:first-child{color:var(--ink)}
 .doc-body h2{font-family:'Familjen Grotesk','Source Sans 3',sans-serif;font-size:22px;margin:30px 0 10px;letter-spacing:-.015em;color:var(--ink)}
 .doc-body h2:first-child{margin-top:0}
 .doc-body p,.doc-body li{font-size:16px;line-height:1.62;max-width:68ch;color:var(--ink2)}

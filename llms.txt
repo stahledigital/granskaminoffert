@@ -18,7 +18,8 @@ Metod, lagring och gränser:
 ## Verktyg
 
 - [Granska en hantverkaroffert gratis](https://granskaminoffert.se/): Ladda upp PDF, ta foto eller klistra in text för genomgång och färdigt mejl, plus snabbkoll för timpris, projektpris och ROT 2027.
-- [Jämför 2–4 hantverkarofferter sida vid sida](https://granskaminoffert.se/jamfor/): Ställ 2–4 offerter för samma jobb bredvid varandra (49 kr totalt inkl. moms).
+- [Jämför 2–4 hantverkarofferter sida vid sida](https://granskaminoffert.se/jamfor/): Webbverktyg som läser 2–4 offerter från PDF, foto eller text (utan Excel-mallar eller konto) och ställer omfattning, pris, moms, ROT och villkor sida vid sida (49 kr totalt inkl. moms).
+- [Fakturan högre än offerten – kalkylator för 15 %-regeln](https://granskaminoffert.se/faktura-hogre-an-offert/): Räkna ut om hantverkarens faktura bryter mot 15 %-gränsen eller fast pris enligt 36 § & 38 § konsumenttjänstlagen och kopiera ett sakligt mejl för specificerad räkning (40 §) eller bestridande.
 
 ## Guider, kalkylatorer och hjälp (2027)
 

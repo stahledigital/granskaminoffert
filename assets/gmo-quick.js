@@ -40,7 +40,140 @@ function init(){
   const host = document.getElementById('snabbkoll-root');
   if(!host) return;
 
-  const onlyMode = host.dataset.mode || 'both'; // 'both' | 'hourly' | 'rot' | 'project'
+  const onlyMode = host.dataset.mode || 'both'; // 'both' | 'hourly' | 'rot' | 'invoice' | 'project'
+
+  // ---- Eget läge för /faktura-hogre-an-offert/ (15 %-regeln enligt 36 § konsumenttjänstlagen) ----
+  if(onlyMode === 'invoice'){
+    let pType = 'ungefarligt'; // 'ungefarligt' | 'fast' | 'lopande'
+
+    host.innerHTML = `
+      <div class="quick-head">
+        <div>
+          <h2>${host.dataset.title || 'Kolla om fakturan bryter mot 15\u00A0%-regeln'}</h2>
+          <p>${host.dataset.sub || 'Fyll i beloppen inkl. moms. Räknas lokalt i din webbläsare utan att något skickas vidare.'}</p>
+        </div>
+        <div class="quick-mode" role="group" aria-label="Prisform i offerten">
+          <button type="button" id="iv-ung" aria-pressed="true">Ungefärligt pris</button>
+          <button type="button" id="iv-fast" aria-pressed="false">Fast pris</button>
+          <button type="button" id="iv-lop" aria-pressed="false">Löpande räkning</button>
+        </div>
+      </div>
+      <div class="quick-inputs">
+        <div class="qfield" id="iv-off-wrap">
+          <label for="iv-off">Offertbelopp (kr inkl. moms)</label>
+          <input type="number" id="iv-off" min="1" max="10000000" step="500" value="80000" inputmode="numeric">
+          <span class="qhint">Ursprungligt pris i offerten</span>
+        </div>
+        <div class="qfield">
+          <label for="iv-inv">Fakturabelopp (kr inkl. moms)</label>
+          <input type="number" id="iv-inv" min="1" max="10000000" step="500" value="102000" inputmode="numeric">
+          <span class="qhint">Summan på fakturan före ROT</span>
+        </div>
+        <div class="qfield" id="iv-ata-wrap">
+          <label for="iv-ata">Godkända tillägg / ÄTA (valfritt)</label>
+          <input type="number" id="iv-ata" min="0" max="5000000" step="500" value="0" inputmode="numeric">
+          <span class="qhint">Extrajobb ni avtalat om i efterhand</span>
+        </div>
+      </div>
+      <div class="quick-out" id="qk-out" aria-live="polite"></div>
+    `;
+
+    const $ = id => document.getElementById(id);
+    function renderInv(){
+      const offer = parsePos($('iv-off').value);
+      const inv = parsePos($('iv-inv').value);
+      const ataRaw = Number($('iv-ata').value);
+      const ata = Number.isFinite(ataRaw) && ataRaw > 0 ? Math.round(ataRaw) : 0;
+
+      if(pType === 'lopande'){
+        if(inv === null || Number.isNaN(inv)){
+          $('qk-out').innerHTML = '<p class="qverdict">Fyll i fakturabeloppet för att få en färdig mejlmall för specificerad räkning.</p>';
+          return;
+        }
+        const invR = Math.round(inv);
+        const mailTxt = `Hej!\n\nJag har fått fakturan på ${kr(invR)}. Eftersom vi avtalat om löpande räkning vill jag enligt 40 § konsumenttjänstlagen be om en specificerad räkning där arbetade timmar, timpris, material och eventuella tillägg framgår tydligt, så att jag kan stämma av beloppet.\n\nVänliga hälsningar`;
+        $('qk-out').innerHTML = `
+          <div class="qmeter-top"><span class="qstatus info">Ingen 15\u00A0%-gräns vid löpande räkning</span></div>
+          <p class="qverdict">Vid ren löpande räkning utan takpris finns ingen fast 15\u00A0%-gräns. Enligt 36\u00A0§ konsumenttjänstlagen ska priset ändå vara <strong>skäligt</strong>, och enligt 40\u00A0§ har du alltid rätt till en <strong>specificerad räkning</strong> där timmar, timpris och material framgår.</p>
+          <div class="trap-ask"><b>Färdigt mejl – begär specificerad faktura</b><pre style="white-space:pre-wrap;font:14.5px/1.5 'Source Sans 3',sans-serif;margin:6px 0 8px;color:var(--ink)">${mailTxt}</pre><button type="button" class="btn sec" id="iv-copy">Kopiera mejlmall</button></div>
+        `;
+        const b = $('iv-copy');
+        if(b) b.addEventListener('click', () => { navigator.clipboard?.writeText(mailTxt).then(() => { b.textContent = 'Kopierat!'; setTimeout(() => b.textContent = 'Kopiera mejlmall', 1800); }).catch(() => {}); });
+        return;
+      }
+
+      if(offer === null || Number.isNaN(offer) || inv === null || Number.isNaN(inv)){
+        $('qk-out').innerHTML = '<p class="qverdict">Fyll i både offertbelopp och fakturabelopp (större än 0\u00A0kr) för att räkna ut skillnaden.</p>';
+        return;
+      }
+
+      const offR = Math.round(offer);
+      const invR = Math.round(inv);
+      const basePlusAta = offR + ata;
+      const cap15 = Math.round(offR * 1.15);
+      const maxAllowed = pType === 'ungefarligt' ? cap15 + ata : basePlusAta;
+      const diff = invR - basePlusAta;
+      const pctOnOffer = (diff / offR) * 100;
+      const pctStr = pctOnOffer.toFixed(1).replace('.', ',');
+      const excess = Math.max(0, invR - maxAllowed);
+
+      let cls = 'ok', statusTxt = '', verdict = '', mailTxt = '';
+      if(excess > 0){
+        cls = 'bad';
+        statusTxt = pType === 'ungefarligt'
+          ? `Över 15\u00A0%-gränsen (+${pctStr}\u00A0%${ata ? ' utöver offert och ÄTA' : ' mot offert'})`
+          : `Över avtalat fast pris (+${kr(excess)})`;
+        verdict = pType === 'ungefarligt'
+          ? `Fakturan (${kr(invR)}) ligger <strong>${kr(excess)} över högsta tillåtna belopp (${kr(maxAllowed)})</strong> vid ungefärligt pris (${kr(offR)} + 15\u00A0%${ata ? ' + ' + kr(ata) + ' i godkända tillägg' : ''}). Enligt 36\u00A0§ konsumenttjänstlagen får ett ungefärligt pris överskridas med högst 15\u00A0% om inget annat avtalats (utöver rätt till pristillägg enligt 38\u00A0§).`
+          : `Fakturan (${kr(invR)}) är <strong>${kr(excess)} högre än det fasta priset</strong>${ata ? ' inklusive godkända tillägg' : ''} (${kr(maxAllowed)}). Ett fast pris får inte överskridas utan avtalade tilläggsarbeten eller rätt till pristillägg enligt 38\u00A0§ konsumenttjänstlagen.`;
+        const lawLine = pType === 'ungefarligt'
+          ? `Vår offert gällde ett ungefärligt pris på ${kr(offR)}${ata ? ` (plus godkända tillägg på ${kr(ata)})` : ''}. Enligt 36 § konsumenttjänstlagen får ett ungefärligt pris överskridas med högst 15 % (${kr(maxAllowed)}).`
+          : `Vår offert gällde ett fast pris på ${kr(offR)}${ata ? ` (plus godkända tillägg på ${kr(ata)})` : ''}, totalt ${kr(maxAllowed)}.`;
+        mailTxt = `Hej!\n\nJag har fått fakturan på ${kr(invR)}. ${lawLine}\n\nJag vill be om en specificerad räkning enligt 40 § konsumenttjänstlagen som visar vad skillnaden på ${kr(excess)} avser. Tills vi rett ut det betalar jag det ostridiga beloppet (${kr(maxAllowed)}) och bestrider överskjutande ${kr(excess)}.\n\nVänliga hälsningar`;
+      } else if(diff > 0 && pType === 'ungefarligt'){
+        cls = 'warn';
+        statusTxt = `Inom 15\u00A0%-gränsen (+${pctStr}\u00A0%${ata ? ' exkl. ÄTA' : ''})`;
+        verdict = `Fakturan (${kr(invR)}) ligger inom 15\u00A0%-taket (${kr(maxAllowed)}), men är <strong>${kr(diff)} högre än offerten${ata ? ' inklusive godkända tillägg' : ''}</strong>. Kom ihåg att 15\u00A0% är ett maxtak – inte ett fritt påslag. Du har ändå rätt att be om en specificerad räkning (40\u00A0§) som förklarar varför jobbet blev dyrare.`;
+        mailTxt = `Hej!\n\nJag har fått fakturan på ${kr(invR)}, vilket är ${kr(diff)} högre än det ungefärliga priset i offerten (${kr(offR)}${ata ? ` plus godkända tillägg på ${kr(ata)}` : ''}). Kan ni skicka en specificerad räkning enligt 40 § konsumenttjänstlagen som visar vilka extratimmar eller material som ligger bakom ökningen?\n\nVänliga hälsningar`;
+      } else {
+        cls = 'ok';
+        statusTxt = 'Stämmer med eller under offerten';
+        verdict = `Fakturabeloppet (${kr(invR)}) överstiger inte ${pType === 'fast' ? 'det fasta priset' : 'det ungefärliga priset'}${ata ? ' inklusive godkända tillägg' : ''} (${kr(basePlusAta)}).`;
+      }
+
+      $('qk-out').innerHTML = `
+        <div class="qmeter-top"><span class="qstatus ${cls}">${statusTxt}</span></div>
+        <table class="qrot-ledger" aria-label="Jämförelse mellan offert och faktura">
+          <tr><td>Offertbelopp inkl. moms</td><td>${kr(offR)}</td></tr>
+          ${ata ? `<tr><td>Godkända tillägg / ÄTA</td><td>+${kr(ata)}</td></tr>` : ''}
+          <tr><td>${pType === 'ungefarligt' ? 'Högsta belopp vid +15\u00A0% (36\u00A0§)' : 'Avtalat fast pris inkl. tillägg'}</td><td>${kr(maxAllowed)}</td></tr>
+          <tr><td>Fakturabelopp inkl. moms</td><td>${kr(invR)}</td></tr>
+          <tr class="qrot-total"><td>${excess > 0 ? 'Över gränsen (att reda ut / bestrida)' : 'Skillnad mot gränsen'}</td><td>${excess > 0 ? '+' + kr(excess) : '0\u00A0kr'}</td></tr>
+        </table>
+        <p class="qverdict" style="margin-top:12px">${verdict}<small>Vägledning utifrån konsumenttjänstlagen (1985:716), inte juridisk rådgivning i ett enskilt fall.</small></p>
+        ${mailTxt ? `<div class="trap-ask"><b>Färdigt mejl att kopiera och anpassa</b><pre style="white-space:pre-wrap;font:14.5px/1.5 'Source Sans 3',sans-serif;margin:6px 0 8px;color:var(--ink)">${mailTxt}</pre><button type="button" class="btn sec" id="iv-copy">Kopiera mejlmall</button></div>` : ''}
+        <div class="quick-bridge">
+          <span>Ska du beställa ett nytt jobb snart?</span>
+          <a href="/">Granska nästa hantverkaroffert gratis innan du skriver på</a>
+        </div>
+      `;
+      const b = $('iv-copy');
+      if(b) b.addEventListener('click', () => { navigator.clipboard?.writeText(mailTxt).then(() => { b.textContent = 'Kopierat!'; setTimeout(() => b.textContent = 'Kopiera mejlmall', 1800); }).catch(() => {}); });
+    }
+
+    [['iv-ung','ungefarligt'],['iv-fast','fast'],['iv-lop','lopande']].forEach(([id, val]) => {
+      $(id).addEventListener('click', () => {
+        pType = val;
+        ['iv-ung','iv-fast','iv-lop'].forEach(x => $(x).setAttribute('aria-pressed', x===id?'true':'false'));
+        $('iv-off-wrap').classList.toggle('hidden', val === 'lopande');
+        $('iv-ata-wrap').classList.toggle('hidden', val === 'lopande');
+        renderInv();
+      });
+    });
+    ['iv-off','iv-inv','iv-ata'].forEach(id => $(id).addEventListener('input', renderInv));
+    renderInv();
+    return;
+  }
 
   // ---- Eget direkt-läge för ROT-sidan (arbetskostnad direkt eller värmepumpsschablon) ----
   if(onlyMode === 'rot'){
