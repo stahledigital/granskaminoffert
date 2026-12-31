@@ -2,10 +2,10 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="gmo-v30-utkast">
+<meta name="app-version" content="gmo-v31-utkast">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f6f5f0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d10">
 <title>Granska din hantverkaroffert gratis | Granska min offert</title>
 <meta name="description" content="Ladda upp PDF, ta foto eller klistra in en hantverkaroffert. Få koll på moms, ROT 2027, prisbild och färdiga frågor att ställa – gratis, utan konto.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,8 +29,8 @@
 <link rel="preload" href="/fonts/familjen-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-sans-3-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/gmo.css?v=gmo-v30-utkast">
-<link rel="stylesheet" href="/assets/gmo-help.css?v=gmo-v30-utkast">
+<link rel="stylesheet" href="/assets/gmo.css?v=gmo-v31-utkast">
+<link rel="stylesheet" href="/assets/gmo-help.css?v=gmo-v31-utkast">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -80,7 +80,7 @@
       "inLanguage": "sv-SE",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any",
-      "description": "Granska en hantverkaroffert gratis från PDF, foto eller text, jämför 2–4 offerter sida vid sida (49 kr) eller förkontrollera din egen offert före utskick (49 kr).",
+      "description": "Granska en hantverkaroffert gratis från PDF, foto eller text, snabbkolla timpris, projektpris och ROT-avdrag 2027, jämför 2–4 offerter sida vid sida (49 kr) eller förkontrollera din egen offert före utskick (49 kr).",
       "publisher": { "@id": "https://stahledigital.se/#organization" },
       "offers": [
         {
@@ -147,6 +147,7 @@
       <span class="gmo-brand-by">Ståhle Digital</span>
     </a>
     <nav class="gmo-nav" aria-label="Huvudmeny">
+      <a href="#snabbkoll">Snabbkoll pris &amp; ROT</a>
       <a href="/checklista-hantverkaroffert/">Checklista</a>
       <a href="/sa-granskar-vi-priser/">Prismetod</a>
       <a href="/faq/">Frågor &amp; filmer</a>
@@ -161,6 +162,10 @@
     <p>Verktyget kräver JavaScript för uppladdning. Läs under tiden vår <a href="/checklista-hantverkaroffert/">checklista för hantverkarofferter</a>, <a href="/sa-granskar-vi-priser/">så granskar vi priser</a> eller <a href="/faq/">frågor, svar och filmer</a>.</p>
   </noscript>
 </main>
+
+<section id="snabbkoll" class="quick-wrap" aria-label="Snabbkoll för pris och ROT-avdrag 2027">
+  <div class="quick-card" id="snabbkoll-root"></div>
+</section>
 
 <section class="gmo-editorial" aria-labelledby="sa-funkar-det">
   <h2 id="sa-funkar-det">Från oklar offertrad till konkret fråga</h2>
@@ -227,10 +232,11 @@
 </footer>
 
 <script>window.GMO_ENTRY='root'</script>
-<script src="/assets/gmo-core.js?v=gmo-v30-utkast"></script>
-<script src="/assets/gmo-free.js?v=gmo-v30-utkast"></script>
-<script src="/assets/gmo-pay.js?v=gmo-v30-utkast"></script>
-<script src="/assets/gmo-app.js?v=gmo-v30-utkast"></script>
+<script src="/assets/gmo-core.js?v=gmo-v31-utkast"></script>
+<script src="/assets/gmo-free.js?v=gmo-v31-utkast"></script>
+<script src="/assets/gmo-pay.js?v=gmo-v31-utkast"></script>
+<script src="/assets/gmo-app.js?v=gmo-v31-utkast"></script>
+<script src="/assets/gmo-quick.js?v=gmo-v31-utkast"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e5e9c4b118aa44b5a213799ddd14f782"}'></script>
 </body>
 </html>

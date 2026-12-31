@@ -5,7 +5,8 @@
 Utgivare: Ståhle Digital (https://stahledigital.se), enskild firma i Växjö som drivs av Anders Ståhle. Kontakt: hej@stahledigital.se.
 
 Priser och funktioner (verifierat 2026-12-31):
-- **Granska 1 offert:** Gratis, inget konto (när gratispotten är öppen). För både villaägare/mottagare och hantverkare.
+- **Granska 1 offert:** Gratis, inget konto (när gratispotten är öppen). För både villaägare/mottagare och hantverkare – inkl. färdigt, artigt frågemejl och snabbkoll på F-skatt/Bolagsverket.
+- **10-sekunders snabbkoll för pris & ROT 2027:** Gratis direkt på startsidan utan filuppladdning. Testa timpris för 5 yrken eller projektpris för 9 vanliga jobb med ROT-uträkning (30 %, 1 eller 2 delägare) och direktlänk till normal materialåtgång i Materialräknaren.
 - **Jämför 2–4 offerter:** 49 kr totalt inkl. moms (engångsköp, ingen prenumeration). Ställer två till fyra offerter för samma jobb sida vid sida i omfattning, pris, moms, ROT och villkor.
 - **Förkontrollera egen offert:** 49 kr per offert inkl. moms (engångsköp). För hantverkare som vill kontrollera sin offert före utskick och få färdiga tilläggstexter och en kundklar PDF-bilaga.
 

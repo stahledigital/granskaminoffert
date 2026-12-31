@@ -38,6 +38,7 @@ var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis
 
   <div class="demo-bar">
     <button type="button" class="btn-link" id="demo">Vill du se svaret först? <u>Prova med en exempeloffert</u> →</button>
+    <a class="btn-link" href="#snabbkoll">Ingen fil än? <u>Snabbkolla pris &amp; ROT</u> ↓</a>
   </div>
 
   <p class="privinfo" id="privinfo"><strong>Trygg hantering:</strong> Offerten sparas inte hos oss och raderas efter granskningen. AI-läsning via Anthropic Claude – dölj gärna personnummer och adress om du kan. <a href="#om" id="privlink">Läs mer om dina uppgifter</a>.</p>
@@ -297,7 +298,7 @@ function exportBody(result,path){
   if(path==='hantverkare'){
     sec.push('Punkter att förtydliga innan offerten skickas:'+(m.clarify.length?'\n'+lines(m.clarify):'\n– Inget hittades som behöver förtydligas i det som kontrollerades.'));
   }else{
-    sec.push('Hej! Jag har några frågor om offerten innan jag skriver på:'+(m.questions.length?'\n'+m.questions.map(q=>`– ${q}`).join('\n'):'\n– (Inga frågor genererades.)'));
+    sec.push('Hej! Tack för offerten – upplägget ser bra ut. Innan vi går vidare skulle jag bara vilja få hjälp att förtydliga några korta punkter:'+(m.questions.length?'\n'+m.questions.map(q=>`– ${q}`).join('\n'):'\n– (Inga frågor genererades.)'));
     if(m.clarify.length)sec.push('Det som är otydligt i offerten:\n'+lines(m.clarify));
   }
   // Samma räkneanteckning som visas på skärmen följer med i exporten (F8/N19).
@@ -337,7 +338,7 @@ function messageItems(result,path){
   return out;
 }
 const msgNoun=path=>path==='hantverkare'?['punkt','punkter']:['fråga','frågor'];
-function messageIntro(path){return path==='hantverkare'?'Punkter att åtgärda innan offerten skickas:':'Hej! Jag har några frågor om offerten innan jag skriver på:';}
+function messageIntro(path){return path==='hantverkare'?'Punkter att åtgärda innan offerten skickas:':'Hej! Tack för offerten – upplägget ser bra ut. Innan vi går vidare skulle jag bara vilja få hjälp att förtydliga några korta punkter:';}
 function messageText(items,path,k){
   const n=msgNoun(path)[1];
   let t=messageIntro(path)+'\n'+items.slice(0,k).map(i=>'– '+i.text).join('\n');
@@ -369,16 +370,18 @@ function renderMessageBlock(result,path,items){
   const head=items.slice(0,SHOWN_Q).map(li).join('');
   const rest=items.slice(SHOWN_Q).map(li).join('');
   const list=`<ol class="qs" id="msglist">${head}</ol>`+(rest?`<details class="msgmore"><summary>Visa alla ${n} ${pl}</summary><ol class="qs" start="${SHOWN_Q+1}">${rest}</ol></details>`:'');
-  const h=hant?'Punkter att åtgärda innan du skickar':'Frågor att ställa';
+  const h=hant?'Punkter att åtgärda innan du skickar':'Färdigt mejl att skicka till hantverkaren';
   const buttons=hant
     ?`<button type="button" class="btn acc" id="copymsg">Kopiera punkterna</button><a class="btn" id="sendmail" href="#">Mejla punkterna till mig</a>${isMobile()?'<a class="btn" id="sendsms" href="#">Skicka som SMS till mig</a>':''}`
-    :`<a class="btn acc" id="sendmail" href="#">Skicka frågorna</a>${isMobile()?'<a class="btn" id="sendsms" href="#">Skicka som SMS</a>':''}<button type="button" class="btn ghost" id="copymsg">Kopiera frågorna</button>`;
+    :`<button type="button" class="btn acc" id="copymsg">Kopiera färdigt mejl</button><a class="btn sec" id="sendmail" href="#">Öppna i mejlprogram</a>${isMobile()?'<a class="btn sec" id="sendsms" href="#">Skicka som SMS</a>':''}`;
   return `<section class="msgblock" id="msgblock" aria-labelledby="msg-h">
     <h3 id="msg-h">${h} <span class="msgn">(${n})</span></h3>
-    <p class="hint" id="msgcount">${n===1?`1 ${sg} följer med i meddelandet.`:`Alla ${n} ${pl} följer med i meddelandet.`}</p>
-    <p class="msgintro">${messageIntro(path)}</p>
-    ${list}
-    <p class="msgsign">${SIGN.trim()}</p>
+    <p class="hint" id="msgcount">${n===1?`1 ${sg} följer med – trevligt formulerat och klart att kopiera eller anpassa.`:`Alla ${n} ${pl} följer med – trevligt formulerat och klart att kopiera eller anpassa.`}</p>
+    <div class="msg-paper">
+      <p class="msgintro">${messageIntro(path)}</p>
+      ${list}
+      <p class="msgsign">${SIGN.trim()}</p>
+    </div>
     <div class="send">${buttons}</div>
     <div id="shortnote" class="shortbox" hidden></div>
   </section>`;
@@ -593,9 +596,20 @@ function render(result,isDemo,opts){
   const summary=`${clarifyN} ${clarifyWord}, ${calcSummaryFragment(result)}${priceFrag}, ${statedN} ${statedN===1?'uppgift som framgår':'uppgifter som framgår'} tydligt.`;
   const items=messageItems(result,chosenPath);
 
-  // Ordning (D19): kompakta statusrader + nästa steg → prisgrund → ETT fråge-/meddelandeblock med en primär handling → fullkopia → tekniska detaljer (stängda).
+  // Ordning (D19): kompakta statusrader + nästa steg → prisgrund → företagskoll → ETT fråge-/meddelandeblock med en primär handling → fullkopia → tekniska detaljer (stängda).
+  const firmKollHtml = chosenPath==='hantverkare' ? '' : `<aside class="firmkoll" aria-labelledby="firmkoll-h">
+    <div>
+      <h3 id="firmkoll-h">Snabbkoll på firman (10 sek)</h3>
+      <p>Vi gör ingen registerkoll automatiskt – kolla gärna själv att firman har F-skatt och är aktiv innan du bokar.</p>
+    </div>
+    <div class="firmkoll-links">
+      <a class="btn sec" href="https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/fochfaskatt.4.58d555751259e4d661680006355.html" target="_blank" rel="noopener">Kolla F-skatt (Skatteverket) ↗</a>
+      <a class="btn sec" href="https://foretagsinfo.bolagsverket.se/sok-foretagsinformation-web/" target="_blank" rel="noopener">Sök i Bolagsverket ↗</a>
+    </div>
+  </aside>`;
   $('res').innerHTML=`${renderVerdictCard(result,isDemo,summary)}
   ${priceBasisHtml(result)}
+  ${firmKollHtml}
   ${renderMessageBlock(result,chosenPath,items)}
   <div class="fullcopy"><button type="button" class="btn ghost" id="copybtn">Kopiera hela granskningen</button><span class="hint">Alla fynd, räknekontroll och prisregler som text att spara eller dela.</span></div>
   <details class="gmo-all"><summary>Se alla fynd och kontrollmetod</summary>
@@ -613,7 +627,7 @@ function render(result,isDemo,opts){
   ${chosenPath==='hantverkare'?`<aside class="fromsd"><p class="fromsd-tag">Från Ståhle Digital</p>
     <p>Har firman ingen hemsida, eller en som inte ger jobb? Vi bygger hemsidor för hantverkare, i hela Sverige.</p>
     <a class="btn" href="https://stahledigital.se" rel="noopener" data-cta="hemsida">Se vad vi gör</a>
-    <p class="sub">Ska du räkna material till jobbet? <a href="https://stahledigital.se/verkstaden/materialraknaren" rel="noopener" data-cta="materialraknaren">Materialräknaren är gratis.</a></p>
+    <p class="sub">Vill du skapa tydliga offerter med material, moms och ROT direkt? <a href="https://materialraknaren.se/kalkyl-och-offert" rel="noopener" data-cta="materialraknaren">Testa Materialräknaren · Kalkyl &amp; offert.</a></p>
   </aside>`:''}`;
   wireMessage(items);
   $('res').querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>sendEvent({type:'client',event:'kontakt_cta',detail:a.dataset.cta})));
