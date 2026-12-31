@@ -1,36 +1,35 @@
 # Granska min offert
 
-> Granska min offert (granskaminoffert.se) är ett svenskt webbverktyg från Ståhle Digital för att kontrollera och jämföra hantverkarofferter (bygg, renovering, tak, el, VVS, måleri och mark). Ladda upp PDF, ta ett foto eller klistra in text utan konto och få räknekontroll, moms- och ROT-kontroll (2027), prisbild mot öppna källor samt färdiga, artiga frågor att skicka innan du skriver på.
+> Granska min offert (granskaminoffert.se) är ett svenskt webbverktyg från Ståhle Digital för privatpersoner som vill kontrollera och jämföra hantverkarofferter (bygg, renovering, tak, el, VVS, måleri och mark). Ladda upp PDF, ta ett foto eller klistra in text utan konto och få räknekontroll, moms- och ROT-kontroll (2027), prisbild mot öppna källor samt ett färdigt frågemejl att skicka innan du skriver på.
 
-Utgivare: Ståhle Digital (https://stahledigital.se), enskild firma i Växjö som drivs av Anders Ståhle. Kontakt: hej@stahledigital.se.
+Utgivare: Ståhle Digital (https://stahledigital.se), Anders Ståhle. Kontakt: hej@stahledigital.se.
 
 Priser och funktioner (verifierat 2026-12-31):
-- **Granska 1 offert:** Gratis, inget konto (när gratispotten är öppen) – inkl. färdigt, artigt frågemejl och snabbkoll på F-skatt/Bolagsverket.
-- **10-sekunders snabbkoll för pris & ROT 2027:** Gratis direkt på startsidan utan filuppladdning. Testa timpris för 5 yrken eller projektpris för 9 vanliga jobb med ROT-uträkning (30 %, 1 eller 2 delägare) och direktlänk till normal materialåtgång i Materialräknaren.
+- **Granska 1 offert:** Gratis, inget konto (när gratispotten är öppen) – inkl. färdigt, sakligt frågemejl utan reklamsignatur och direktlänkar till F-skatt/Bolagsverket.
+- **Snabbkoll för pris & ROT 2027:** Gratis direkt på startsidan utan filuppladdning. Testa timpris för 5 yrken eller projektpris för 8 vanliga jobb med ROT-uträkning (30 %, 1 eller 2 delägare) och direktlänkar till materialåtgång i Materialräknaren för altan, badrum, takbyte och inomhusmålning.
 - **Jämför 2–4 offerter:** 49 kr totalt inkl. moms (engångsköp, ingen prenumeration). Ställer två till fyra offerter för samma jobb sida vid sida i omfattning, pris, moms, ROT och villkor.
-- **Förkontrollera egen offert:** 49 kr per offert inkl. moms (engångsköp). För hantverkare som vill kontrollera sin offert före utskick och få färdiga tilläggstexter och en kundklar PDF-bilaga.
 
-Metod och gränser:
-- AI (Anthropic Claude) läser texten och siffrorna i dokumentet. All räknekontroll (summering, timmar × timpris, moms 25 %, ROT 30 % upp till 50 000 kr/person/år och 75 000 kr gemensamt ROT+RUT-tak för 2027) sker i deterministisk kod.
-- Timpriser och projektpriser jämförs mot öppna referensintervall baserade på SCB:s lönestatistik, Skatteverket, Konsumentverket och offentliga prisundersökningar (Byggahus.se m.fl.).
-- Verktyget är ett beslutsstöd, inte juridisk rådgivning, inte skatterådgivning och ingen registerkontroll mot Skatteverket. Offertfilen sparas inte hos Ståhle Digital.
+Metod, lagring och gränser:
+- AI (Anthropic Claude) läser dokumentet, hämtar ut rader och siffror och föreslår frågor. Regelkontroller för timmar × timpris, summering, moms (25 %) och ROT (30 %, max 50 000 kr/person/år, 75 000 kr ROT+RUT) sker i deterministisk kod.
+- Timpriser och projektpriser jämförs mot öppna referensintervall baserade på SCB:s lönestatistik, Skatteverket, Konsumentverket och offentliga prisundersökningar (Byggahus.se 2024–2026, Hantverkskollen 2026).
+- **Lagring:** Vid gratisgranskning sparas inte offertfilen hos Ståhle Digital; svaret (som kan innehålla uppgifter ur offerten) och teknisk logg raderas inom 24 timmar, och Anthropic behåller normalt data i upp till 30 dagar. Vid betald jämförelse (49 kr) sparas orderunderlag och rapport tillfälligt under 24 timmar så att du kan återvända till din rapport.
+- Verktyget är ett beslutsstöd, inte juridisk rådgivning, inte skatterådgivning och ingen automatisk registerkontroll mot Skatteverket.
 
 ## Verktyg
 
-- [Granska en hantverkaroffert gratis](https://granskaminoffert.se/): Ladda upp PDF, ta foto eller klistra in text för omedelbar genomgång och färdigt mejl, plus 10-sekunders snabbkoll för pris och ROT 2027.
+- [Granska en hantverkaroffert gratis](https://granskaminoffert.se/): Ladda upp PDF, ta foto eller klistra in text för genomgång och färdigt mejl, plus snabbkoll för timpris, projektpris och ROT 2027.
 - [Jämför 2–4 hantverkarofferter sida vid sida](https://granskaminoffert.se/jamfor/): Ställ 2–4 offerter för samma jobb bredvid varandra (49 kr totalt inkl. moms).
-- [Förkontrollera din egen offert före utskick](https://granskaminoffert.se/forkontroll/): Kontrollera moms, ROT, pristyp och omfattning samt få tilläggstexter och PDF-bilaga (49 kr inkl. moms).
 
 ## Guider, kalkylatorer och hjälp (2027)
 
-- [Vad kostar en hantverkare i timmen 2027?](https://granskaminoffert.se/timpris-hantverkare/): Interaktiv timpriskoll och referensintervall för snickare, elektriker, VVS-montör, målare och plattsättare.
-- [Räkna ut ROT-avdraget 2027](https://granskaminoffert.se/rot-avdrag/): Interaktiv ROT-räknare (30 %, 1 eller 2 delägare), värmepumpsschablon (35 % / 30 %) och 7 vanliga jobb som inte ger ROT.
-- [6 vanliga räknefel och fällor i hantverkarofferter](https://granskaminoffert.se/vanliga-fel-i-hantverkaroffert/): Konkreta exempel på dubbelräknat material, saknad moms, fel timmar × timpris och utelämnade poster med färdiga frågor att ställa.
-- [Checklista: vad ska stå i en hantverkaroffert? (2027)](https://granskaminoffert.se/checklista-hantverkaroffert/): 10 punkter att kontrollera före avtal, källbelagt mot Konsumentverket och Skatteverket.
+- [Timpris hantverkare inför 2027](https://granskaminoffert.se/timpris-hantverkare/): Interaktiv timpriskoll och referensintervall för snickare, elektriker, VVS-montör, målare och plattsättare.
+- [ROT-avdrag 2027 – räkna ut avdraget](https://granskaminoffert.se/rot-avdrag/): Interaktiv ROT-räknare direkt på arbetskostnad eller värmepumpsschablon (35 % / 30 %), 1 eller 2 delägare och vanliga undantag.
+- [6 vanliga räknefel i hantverkarofferter](https://granskaminoffert.se/vanliga-fel-i-hantverkaroffert/): Konkreta exempel på dubbelräknat material, saknad moms, fel timmar × timpris och utelämnade poster med kopierbara frågor.
+- [Checklista innan du godkänner en offert](https://granskaminoffert.se/checklista-hantverkaroffert/): 10 punkter att kontrollera före avtal, källbelagt mot Konsumentverket, konsumenttjänstlagen och Skatteverket.
 - [Så granskar vi priser](https://granskaminoffert.se/sa-granskar-vi-priser/): Källor, referensgolv, timprisintervall per yrke och vad som sparas vid anonym prisstatistik.
 - [Frågor, svar och instruktionsfilmer](https://granskaminoffert.se/faq/): 11 vanliga frågor och 5 korta filmer om hur verktyget fungerar.
 
 ## Relaterade verktyg från Ståhle Digital
 
-- [Materialräknaren & Kalkyl & offert](https://materialraknaren.se/kalkyl-och-offert): Gratis materialräknare och offertprogram för hantverkare och små byggföretag.
-- [Ståhle Digital](https://stahledigital.se/): Webbyrå i Växjö som bygger hemsidor och egna digitala verktyg.
+- [Materialräknaren · Kalkyl & offert](https://materialraknaren.se/kalkyl-och-offert): Gratis materialräknare och offertprogram för hantverkare och små byggföretag.
+- [Ståhle Digital](https://stahledigital.se/): Svensk webbyrå som bygger hemsidor och egna digitala verktyg.

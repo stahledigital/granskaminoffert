@@ -2,9 +2,9 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="gmo-v33-utkast">
+<meta name="app-version" content="gmo-v34-utkast">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0f1c29">
 <title>Så granskar vi priser – källor och metod | Granska min offert</title>
 <meta name="description" content="Hur prisbilden i Granska min offert räknas: källor (SCB, Skatteverket, Konsumentverket, Byggahus), referensintervall för timpriser och vad som sparas.">
@@ -18,8 +18,10 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:image" content="https://granskaminoffert.se/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/gmo.css?v=gmo-v33-utkast">
+<link rel="stylesheet" href="/assets/gmo.css?v=gmo-v34-utkast">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,56 +54,56 @@
   <header class="gmo-topbar">
     <a class="gmo-brand" href="/"><span class="gmo-brand-name">Granska min offert</span><span class="gmo-brand-by">Ståhle Digital</span></a>
     <nav class="gmo-nav" aria-label="Huvudmeny">
-      <a href="/timpris-hantverkare/">Timpris 2027</a>
-      <a href="/rot-avdrag/">ROT 2027</a>
+      <a href="/timpris-hantverkare/">Timpris</a>
+      <a href="/rot-avdrag/">ROT</a>
       <a href="/vanliga-fel-i-hantverkaroffert/">Offertfällor</a>
       <a href="/checklista-hantverkaroffert/">Checklista</a>
       <a href="/faq/">Frågor</a>
     </nav>
   </header>
 
-  <main class="doc-sheet doc-body">
-    <div class="doc-head">
-      <p class="doc-crumb"><a href="/">Granska min offert</a> › Så granskar vi priser</p>
-      <h1>Så granskar vi priser.</h1>
-      <p class="lead">Prisbilden i resultatet är ingen dom. Den är en jämförelse mot offentliga källor, med källa och datum i varje mening, och en tydlig redovisning av vad som går – och inte går – att kontrollera i just din offert.</p>
-    </div>
+  <div class="doc-head">
+    <p class="doc-crumb"><a href="/">Granska min offert</a> / Så granskar vi priser</p>
+    <h1>Så granskar vi priser.</h1>
+    <p class="lead">Prisbilden i resultatet är ingen dom. Den är en jämförelse mot offentliga källor, med källa och datum i varje mening, och en tydlig redovisning av vad som går – och inte går – att kontrollera i just din offert.</p>
+  </div>
 
+  <main class="doc-sheet doc-body">
     <div class="box">
       <p><strong>Kort version.</strong> Ett pris utanför våra referensintervall är en fråga att ställa, inte ett fel. Pris beror på omfattning, material, ort och tidplan. Vi säger aldrig att en offert är dyr eller billig – vi visar var den ligger i förhållande till öppna källor.</p>
     </div>
 
     <h2>Två lager: regler och referens</h2>
-    <p><strong>Regelkontroller</strong> görs av vår egen kod, inte av AI. Det är räkneregler med ett facit: att ROT-avdraget är 30 procent av arbetskostnaden inklusive moms (Skatteverket, bekräftat för 2027), att ROT inte räknats på material eller resor, att timmar gånger timpris blir arbetssumman, att raderna summerar till totalen, att momsen anges konsekvent, och att offerten säger om priset är fast, ungefärligt eller löpande.</p>
+    <p><strong>Regelkontroller</strong> görs av vår egen kod. Det är räkneregler med ett facit: att ROT-avdraget är 30&nbsp;procent av arbetskostnaden inklusive moms (Skatteverket), att ROT inte räknats på material eller resor, att timmar gånger timpris blir arbetssumman, att raderna summerar till totalen, att momsen anges konsekvent, och att offerten säger om priset är fast, ungefärligt eller löpande.</p>
     <p><strong>När en regel får svara ”stämmer”.</strong> Bara när offerten själv anger, eller raderna entydigt visar, vilken summa som är <em>före</em> ROT-avdrag och vilken som är <em>att betala</em>, samt om beloppen är inklusive eller exklusive moms. Passar flera tolkningar ställer vi en fråga i stället för att gissa.</p>
-    <p><strong>Värmepumpar.</strong> Skatteverkets schablon (35 procent av totalpriset som arbete vid berg-, jord- och sjövärme, 30 procent vid luftvärmepump) kontrolleras bara för fast pris i småhus när totalen före ROT och dess momsbas är klar.</p>
+    <p><strong>Värmepumpar.</strong> Skatteverkets schablon (35&nbsp;procent av totalpriset som arbete vid berg-, jord- och sjövärme, 30&nbsp;procent vid luftvärmepump) kontrolleras bara för fast pris i småhus när totalen före ROT och dess momsbas är klar.</p>
     <p><strong>Referensjämförelsen</strong> sätter offertens timpris och totalpris i förhållande till intervall byggda på offentliga källor: under referensgolvet, under intervallet men över golvet, inom intervallet, eller över intervallet.</p>
-    <p>AI (Anthropic Claude) används bara för att läsa dokumentet och hämta ut siffrorna. All räkning och jämförelse sker sedan i vanlig, granskningsbar kod.</p>
+    <p><strong>Vad AI gör.</strong> AI (Anthropic Claude) läser dokumentet, hämtar ut rader och siffror, noterar saknade villkor och föreslår frågor att ställa. Regelkontrollerna och prisjämförelserna ovan körs sedan i vanlig, granskningsbar kod.</p>
 
     <h2>Källorna, i den ordning vi litar på dem</h2>
     <ol>
-      <li><strong>SCB:s lönestrukturstatistik</strong> (lön per yrke, SSYK 4-siffrig, 2025). Ger vårt <em>referensgolv</em>: vad en anställd i yrkets 10:e percentil kostar arbetsgivaren per arbetad timme inkl. arbetsgivaravgift 31,42 % (Skatteverket, oförändrat 2027), semesterlön och avtalsförsäkringar.</li>
-      <li><strong>Skatteverket.</strong> ROT-reglerna (bekräftade 2026-12-31 för 2027): 30 procent av arbetskostnaden inkl. moms, högst 50 000 kr per person och år, ROT och RUT tillsammans högst 75 000 kr, betalningsdatumet styr, samt schablonerna för värmepumpar.</li>
-      <li><strong>Byggahus.se:s ringundersökningar</strong> (snickare mars 2026, elektriker maj 2026, VVS jun–aug 2026; målare och plattsättare feb 2024). Redovisad metod som marknadens mittpunkt.</li>
+      <li><strong>SCB:s lönestrukturstatistik</strong> (lön per yrke, SSYK 4-siffrig, 2025; för plattsättare används SSYK 7122 Golv- och väggbeklädnadsarbetare som närmaste yrkesgrupp). Ger vårt <em>referensgolv</em>: vad en anställd i yrkets 10:e percentil kostar arbetsgivaren per arbetad timme inkl. arbetsgivaravgift 31,42&nbsp;% (Skatteverket), semesterlön och avtalsförsäkringar.</li>
+      <li><strong>Skatteverket.</strong> ROT-reglerna (lästa 2026-12-31 för 2027): 30&nbsp;procent av arbetskostnaden inkl. moms, högst 50&nbsp;000&nbsp;kr per person och år, ROT och RUT tillsammans högst 75&nbsp;000&nbsp;kr, betalningsdatumet styr, samt schablonerna för värmepumpar.</li>
+      <li><strong>Byggahus.se:s ringundersökningar</strong> (snickare mars 2026, elektriker maj 2026, VVS jun–aug 2026; målare och plattsättare feb 2024) och <strong>Hantverkskollen 2026</strong>. Redovisad metod som marknadens referenspunkt (snitt resp. median).</li>
       <li><strong>SCB:s byggkostnadsindex (BKI)</strong> – delserien arbetslön, för årlig uppdatering från fast basnivå.</li>
-      <li><strong>Kollektivavtalen och Konsumentverket.</strong> Byggavtalet, Installationsavtalet, Måleriavtalet samt Konsumentverkets formella krav på prisformer (ungefärligt pris får överskridas med högst 15 %).</li>
+      <li><strong>Kollektivavtalen och Konsumentverket.</strong> Byggavtalet, Installationsavtalet, Måleriavtalet samt Konsumentverkets vägledning om prisformer (ungefärligt pris får överskridas med högst 15&nbsp;% om inget annat har avtalats).</li>
     </ol>
 
     <h2>Referensintervall, version 2026-10-09</h2>
     <p>Timpris till privatperson, före ROT, inklusive moms (exkl. moms delas med 1,25):</p>
     <div class="tw" tabindex="0" role="region" aria-label="Referensintervall per yrke">
       <table>
-        <thead><tr><th>Yrke</th><th>Referensgolv</th><th>Intervall</th><th>Marknadsmitt (källa)</th></tr></thead>
+        <thead><tr><th>Yrke</th><th>Referensgolv</th><th>Intervall</th><th>Referenspunkt (källa)</th></tr></thead>
         <tbody>
-          <tr><td>Snickare</td><td>~380 kr/h</td><td>550–800 kr/h</td><td>707 kr/h (Byggahus.se mars 2026)</td></tr>
-          <tr><td>Elektriker</td><td>~310 kr/h</td><td>650–950 kr/h</td><td>835 kr/h (Byggahus.se maj 2026)</td></tr>
-          <tr><td>VVS-montör</td><td>~380 kr/h</td><td>700–1 050 kr/h</td><td>851 kr/h (Byggahus.se jun–aug 2026)</td></tr>
-          <tr><td>Målare</td><td>~360 kr/h</td><td>480–750 kr/h</td><td>~600 kr/h (Hantverkskollen 2026, Byggahus.se 2024)</td></tr>
-          <tr><td>Plattsättare</td><td>~450 kr/h</td><td>580–900 kr/h</td><td>~690 kr/h (Hantverkskollen 2026, Byggahus.se 2024)</td></tr>
+          <tr><td>Snickare</td><td>~380&nbsp;kr/h</td><td>550–800&nbsp;kr/h</td><td>Snitt 707&nbsp;kr/h (Byggahus.se mars 2026)</td></tr>
+          <tr><td>Elektriker</td><td>~310&nbsp;kr/h</td><td>650–950&nbsp;kr/h</td><td>Snitt 835&nbsp;kr/h (Byggahus.se maj 2026)</td></tr>
+          <tr><td>VVS-montör</td><td>~380&nbsp;kr/h</td><td>700–1&nbsp;050&nbsp;kr/h</td><td>Snitt 851&nbsp;kr/h (Byggahus.se jun–aug 2026)</td></tr>
+          <tr><td>Målare</td><td>~360&nbsp;kr/h</td><td>480–750&nbsp;kr/h</td><td>Median ~600&nbsp;kr/h (Hantverkskollen 2026, Byggahus.se 2024)</td></tr>
+          <tr><td>Plattsättare</td><td>~450&nbsp;kr/h</td><td>580–900&nbsp;kr/h</td><td>Median ~690&nbsp;kr/h (Hantverkskollen 2026, Byggahus.se 2024)</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Vanliga tillägg som vi inte flaggar: framkörning eller servicebil 400–1 000 kr per besök och materialpåslag 10–25 procent.</p>
+    <p>Vanliga tillägg som vi inte flaggar: framkörning eller servicebil 400–1&nbsp;000&nbsp;kr per besök och materialpåslag 10–25&nbsp;procent.</p>
 
     <h2>Vad intervallen inte är</h2>
     <ul>
@@ -114,7 +116,7 @@
     <p>Rutan ”Bidra anonymt till prisstatistik” är alltid avbockad som standard. Kryssar du i den sparas bara grova uppgifter utan koppling till dig: jobbtyp, län, summaband, timprisband, ungefärlig andel arbete/material, ROT ja/nej, utfall och datum – aldrig fritext, företagsnamn, personnamn, adress, IP-adress eller filnamn.</p>
 
     <h2>Uppdatering</h2>
-    <p>Referensdata har ett versionsdatum i varje rapport. Aktuell version i API:t: <strong>2026-10-09</strong>. ROT- och avgiftssatser för 2027 kontrollerade mot Skatteverket 2026-12-31 (oförändrade: 30 % / 50 000 kr / 75 000 kr, arbetsgivaravgift 31,42 %).</p>
+    <p>Referensdata har ett versionsdatum i varje rapport. Aktuell version i API:t: <strong>2026-10-09</strong>. ROT- och avgiftssatser lästa mot Skatteverket 2026-12-31 (30&nbsp;% / 50&nbsp;000&nbsp;kr / 75&nbsp;000&nbsp;kr, arbetsgivaravgift 31,42&nbsp;%).</p>
 
     <p style="margin-top:24px"><a class="btn acc" href="/">Granska en offert gratis</a></p>
   </main>
@@ -123,16 +125,17 @@
     <div class="gmo-footer-links">
       <a href="/">Granska 1 offert</a>
       <a href="/jamfor/">Jämför 2–4 offerter</a>
-      <a href="/timpris-hantverkare/">Timpris 2027</a>
-      <a href="/rot-avdrag/">ROT-avdrag 2027</a>
-      <a href="/vanliga-fel-i-hantverkaroffert/">Vanliga offertfällor</a>
+      <a href="/timpris-hantverkare/">Timpris</a>
+      <a href="/rot-avdrag/">ROT 2027</a>
+      <a href="/vanliga-fel-i-hantverkaroffert/">Offertfällor</a>
       <a href="/checklista-hantverkaroffert/">Checklista</a>
       <a href="/sa-granskar-vi-priser/">Prismetod</a>
       <a href="/faq/">Frågor och filmer</a>
       <a href="/foretagsuppgifter/">Företagsuppgifter</a>
     </div>
-    <p>Ett verktyg från <a href="https://stahledigital.se/">Ståhle Digital</a> (Anders Ståhle, Växjö) · <a href="mailto:hej@stahledigital.se">hej@stahledigital.se</a></p>
+    <p>Ett verktyg från <a href="https://stahledigital.se/">Ståhle Digital</a> · <a href="mailto:hej@stahledigital.se">hej@stahledigital.se</a></p>
   </footer>
 </div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"e5e9c4b118aa44b5a213799ddd14f782"}'></script>
 </body>
 </html>

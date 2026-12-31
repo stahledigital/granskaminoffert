@@ -1,6 +1,11 @@
 # Behåll den befintliga Pages-publiceringen från main/rot.
-# Publicera bara produktens filer, aldrig intern handoff, prototyp eller backendkälla.
+# Publicera bara produktens filer, aldrig intern handoff, testsvit, skript, prototyp eller backendkälla.
 exclude:
   - KICKOFF.md
+  - README.md
+  - CHANGELOG.md
+  - DEPLOY_GRANSKAMINOFFERT_WORKER.command
   - worker
   - prototyp
+  - tests
+  - scripts
