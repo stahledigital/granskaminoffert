@@ -168,6 +168,20 @@
     if (mslot) mslot.hidden = !isFree;
     var stage = $('hero-stage');
     if (stage) stage.classList.toggle('is-single', !isFree);
+    // Håll canonical, snabbkoll och yttre #ftbuy i synk även vid SPA-byte med eget utkast.
+    var quick = document.getElementById('snabbkoll');
+    if (quick) quick.hidden = !isFree;
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (canon) {
+      var canonMap = { free: 'https://granskaminoffert.se/', compare: 'https://granskaminoffert.se/jamfor/', check: 'https://granskaminoffert.se/forkontroll/' };
+      canon.setAttribute('href', canonMap[key] || canonMap.free);
+    }
+    var outerFootBuy = document.querySelector('footer.gmo-footer a[data-outer-ftbuy], footer.gmo-footer #ftbuy');
+    if (outerFootBuy) {
+      outerFootBuy.setAttribute('data-outer-ftbuy', '1');
+      if (isFree) { outerFootBuy.id = 'ftbuy'; outerFootBuy.hidden = false; }
+      else { outerFootBuy.removeAttribute('id'); outerFootBuy.hidden = true; }
+    }
     document.querySelectorAll('#gmo-tabs .gmo-tab').forEach(function (a) {
       var active = a.dataset.tab === key;
       a.classList.toggle('is-active', active);

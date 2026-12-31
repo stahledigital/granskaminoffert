@@ -411,6 +411,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app[data-task="free"] .pbasis dd{margin:0;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
 #app[data-task="free"] .msg-paper{background:var(--paper-soft);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:10px 0 12px}
 #app[data-task="free"] .qs{margin:0 0 8px;padding-left:22px;display:grid;gap:7px;font-size:15.5px;color:var(--ink)}
+#app[data-task="free"] .qs li{min-width:0;overflow-wrap:anywhere}
 #app[data-task="free"] .qs li::marker{color:var(--ink2);font-weight:700}
 #app[data-task="free"] .send{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}
 #app[data-task="free"] .msgintro{margin:0 0 8px;color:var(--ink);font-size:15px}
@@ -419,7 +420,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app[data-task="free"] .fullcopy{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;color:var(--board-ink2)}
 #app[data-task="free"] .fullcopy .hint{color:var(--board-ink2);font-size:14px}
 #app[data-task="free"] .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-#app[data-task="free"] .chk li{display:grid;grid-template-columns:24px 1fr;gap:10px;background:var(--paper-soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;align-items:start}
+#app[data-task="free"] .chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;background:var(--paper-soft);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;align-items:start}
+#app[data-task="free"] .chk li>div{min-width:0;overflow-wrap:anywhere}
 #app[data-task="free"] .chk i{display:inline-block;width:20px;height:20px;border-radius:2px;font-style:normal;font-weight:700;font-size:12px;text-align:center;line-height:20px;color:#fff}
 #app[data-task="free"] .chk .ok i{background:var(--ok)}
 #app[data-task="free"] .chk .warn i{background:var(--warn)}
@@ -612,7 +614,6 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 
 #app:not([data-task="free"]) .seg{display:flex;gap:8px;margin:8px 0 12px}
 #app:not([data-task="free"]) .seg button{flex:1;min-height:44px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:var(--radius);font:600 16px 'Source Sans 3',sans-serif;cursor:pointer}
-#app:not([data-task="free"]) .seg button[aria-pressed="true"]{border-color:var(--action);background:var(--action);color:#fff}
 
 #app:not([data-task="free"]) label.t{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--ink)}
 #app:not([data-task="free"]) .err{background:var(--badsoft);color:var(--ink);border:1px solid var(--bad);border-radius:var(--radius);padding:10px 12px;margin:10px 0;font-size:15px}

@@ -484,10 +484,10 @@ function currentDoc(){
 }
 function moveTo(target,ev,fromDemo){
   if(ev&&(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.button===1))return;
+  if(fromDemo)return; // exempelofferten följer aldrig med: vanlig sidnavigering ger ren canonical och en enda #ftbuy
   if(ev)ev.preventDefault();
   saveDraft();
-  // När användaren klickar vidare från exempelgranskningen skickas inget dolt bakgrundsutkast med.
-  const doc=fromDemo?null:currentDoc();
+  const doc=currentDoc();
   G.ws.receipt=G.transfer(target,doc,{from:'free'});
   G.go(target,{push:true,reason:'user'});
 }

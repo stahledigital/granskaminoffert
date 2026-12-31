@@ -377,7 +377,7 @@ function init(){
 
   $('qk-projects').addEventListener('click', ev => {
     const b = ev.target.closest('[data-proj]');
-    if(!b) return;
+    if(!b || b.dataset.proj === proj) return;
     proj = b.dataset.proj;
     $('qk-projects').querySelectorAll('[data-proj]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     syncProjectFields(true);
