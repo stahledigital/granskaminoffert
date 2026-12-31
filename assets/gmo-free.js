@@ -3,14 +3,14 @@
 'use strict';
 var G=window.GMO;
 var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis">
-  <div class="rolebar">
+  <div class="rolebar" hidden>
     <span class="rolebar-label">Vem är du?</span>
     <div class="pathsel" id="pathsel" role="group" aria-label="Välj din roll">
       <button type="button" class="pathcard sel" data-path="mottagare" aria-pressed="true"><b>Jag har fått en offert</b></button>
       <button type="button" class="pathcard" data-path="hantverkare" aria-pressed="false"><b>Jag ska skicka en offert</b></button>
     </div>
   </div>
-  <p class="pathnote" id="pathnote" aria-live="polite">Du får en lista med det som är otydligt – och frågor att skicka till hantverkaren.</p>
+  <p class="pathnote" id="pathnote" aria-live="polite" hidden>Du får en lista med det som är otydligt – och frågor att skicka till hantverkaren.</p>
 
   <p class="gate-note" id="free-gate-banner" hidden role="status"></p>
 
@@ -19,9 +19,9 @@ var TEMPLATE=`<section class="gmo-workcard" aria-label="Granska en offert gratis
     <b>Lägg in din offert här</b>
     <span class="drop-sub">PDF, foto på pappersoffert eller inklistrad text från mejl</span>
     <div class="drop-actions">
-      <button type="button" class="btn acc" id="pickfile">Välj fil (PDF / bild)</button>
-      <button type="button" class="btn sec" id="pickcam">Ta foto</button>
-      <button type="button" class="btn sec" id="paste">Klistra in text</button>
+      <button type="button" class="btn acc btn-lg" id="pickfile">Välj fil (PDF / bild)</button>
+      <button type="button" class="btn quiet" id="pickcam">Ta foto</button>
+      <button type="button" class="btn quiet" id="paste">Klistra in text</button>
     </div>
     <span class="dragtip">…eller dra och släpp filen direkt i rutan</span>
     <input type="file" id="file" accept=".pdf,image/*,.txt" tabindex="-1" aria-label="Offertfil">

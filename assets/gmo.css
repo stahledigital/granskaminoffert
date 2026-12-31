@@ -180,10 +180,10 @@ body{
   max-width:58ch;
 }
 
-/* ---- 3-flikars uppgiftsväljare ---- */
+/* ---- 2-flikars uppgiftsväljare (renodlad för mottagare; 3 på /forkontroll/) ---- */
 .gmo-tabs{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px;
   background:var(--bg-elev);
   border:1px solid var(--line);
@@ -191,6 +191,7 @@ body{
   border-radius:16px;
   margin:4px 0 18px;
 }
+.gmo-tabs.has-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gmo-tab{
   display:flex;
   align-items:center;
@@ -378,6 +379,8 @@ body{
 .btn.indigo:hover{background:#6b6cf0;border-color:#6b6cf0;color:#ffffff}
 .btn.sec,.btn.ghost{background:rgba(255,255,255,.04);border-color:var(--line-strong);color:var(--ink)}
 .btn.sec:hover,.btn.ghost:hover{border-color:rgba(255,255,255,.32);background:var(--paper-hover)}
+.btn.quiet{background:transparent;border-color:var(--line);color:var(--ink2);font-weight:600}
+.btn.quiet:hover{background:rgba(255,255,255,.05);border-color:var(--line-strong);color:var(--ink)}
 .btn.btn-lg{min-height:50px;padding:13px 24px;font-size:16px}
 .btn.block{display:flex;width:100%}
 
@@ -403,8 +406,33 @@ body{
 /* ---- 10-sekunders Snabbkoll: Pris & ROT 2027 ---- */
 .quick-wrap{
   max-width:860px;
-  margin:28px auto 0;
+  margin:40px auto 0;
 }
+.doc-body .quick-wrap{margin:20px 0 28px}
+.trap-card{
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius-sm);
+  padding:20px 22px;
+  margin:18px 0;
+}
+.trap-tag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:999px;background:var(--warnsoft);color:var(--warn);margin-bottom:8px;
+}
+.trap-tag.bad{background:var(--badsoft);color:var(--bad)}
+.trap-card h3{margin:0 0 8px;font-family:'Familjen Grotesk','Source Sans 3',sans-serif;font-size:20px;color:var(--ink)}
+.trap-quote{
+  background:var(--bg-elev);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;margin:10px 0 12px;font-size:14.5px;color:var(--ink2);
+  font-variant-numeric:tabular-nums;
+}
+.trap-quote strong{color:var(--ink)}
+.trap-ask{
+  border-left:3px solid var(--acc);background:var(--acc-soft);border-radius:0 10px 10px 0;
+  padding:11px 14px;margin:12px 0 0;font-size:15px;color:var(--ink);
+}
+.trap-ask span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-text);margin-bottom:3px}
 .quick-card{
   background:var(--paper);
   border:1px solid var(--line-strong);

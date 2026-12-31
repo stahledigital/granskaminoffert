@@ -31,21 +31,27 @@ function init(){
   const host = document.getElementById('snabbkoll-root');
   if(!host) return;
 
-  let mode = 'hourly';
+  const onlyMode = host.dataset.mode || 'both'; // 'both' | 'hourly' | 'rot' | 'project'
+  let mode = onlyMode === 'project' ? 'project' : 'hourly';
   let trade = 'snickare';
   let proj = 'altan';
+
+  const heading = host.dataset.title || (onlyMode === 'rot' ? 'Räkna ut ditt ROT-avdrag 2027' : onlyMode === 'hourly' ? 'Testa hantverkarens timpris' : 'Är priset i din offert rimligt?');
+  const sub = host.dataset.sub || (onlyMode === 'rot' ? 'Fyll i timpris, timmar och antal delägare – se direkt vad du betalar efter 30 % ROT.' : 'Testa ett timpris eller projektpris direkt och se vad du betalar efter ROT 2027 (30 %).');
+  const eyebrow = host.dataset.eyebrow || '10-sekunders snabbkoll · Ingen fil behövs';
+  const showTabs = onlyMode === 'both';
 
   host.innerHTML = `
     <div class="quick-head">
       <div>
-        <p class="quick-eyebrow">10-sekunders snabbkoll · Ingen fil behövs</p>
-        <h2>Är priset i din offert rimligt?</h2>
-        <p>Testa ett timpris eller projektpris direkt och se vad du betalar efter ROT 2027 (30 %).</p>
+        <p class="quick-eyebrow">${eyebrow}</p>
+        <h2>${heading}</h2>
+        <p>${sub}</p>
       </div>
-      <div class="quick-mode" role="tablist" aria-label="Välj typ av snabbkoll">
+      ${showTabs ? `<div class="quick-mode" role="tablist" aria-label="Välj typ av snabbkoll">
         <button type="button" role="tab" id="qm-hourly" aria-selected="true">Timpris &amp; ROT</button>
         <button type="button" role="tab" id="qm-project" aria-selected="false">Projektpris</button>
-      </div>
+      </div>` : ''}
     </div>
 
     <div id="qk-hourly-pane">
@@ -162,7 +168,7 @@ function init(){
       ${hitCap ? `<p class="qrot-cap">Obs: ROT-avdraget slår i taket på ${kr(cap)} för ${owners===2?'2 delägare':'1 person'} (30 % hade annars varit ${kr(rawRot)}). Material och resor ger inte ROT.</p>` : ''}
       <div class="quick-bridge">
         <span>Har du fått en offert? Få moms, villkor och färdiga frågor granskade gratis.</span>
-        <a href="#app">Ladda upp offerten ovan ↑</a>
+        <a href="${location.pathname === '/' ? '#app' : '/'}">Granska din offert gratis ${location.pathname === '/' ? '↑' : '→'}</a>
       </div>
     `;
   }
@@ -232,15 +238,15 @@ function init(){
 
   function setMode(m){
     mode = m;
-    $('qm-hourly').setAttribute('aria-selected', m === 'hourly' ? 'true' : 'false');
-    $('qm-project').setAttribute('aria-selected', m === 'project' ? 'true' : 'false');
+    if($('qm-hourly')) $('qm-hourly').setAttribute('aria-selected', m === 'hourly' ? 'true' : 'false');
+    if($('qm-project')) $('qm-project').setAttribute('aria-selected', m === 'project' ? 'true' : 'false');
     $('qk-hourly-pane').classList.toggle('hidden', m !== 'hourly');
     $('qk-project-pane').classList.toggle('hidden', m !== 'project');
     if(m === 'hourly') renderHourly(); else renderProject();
   }
 
-  $('qm-hourly').addEventListener('click', () => setMode('hourly'));
-  $('qm-project').addEventListener('click', () => setMode('project'));
+  if($('qm-hourly')) $('qm-hourly').addEventListener('click', () => setMode('hourly'));
+  if($('qm-project')) $('qm-project').addEventListener('click', () => setMode('project'));
 
   $('qk-trades').addEventListener('click', ev => {
     const b = ev.target.closest('[data-trade]');

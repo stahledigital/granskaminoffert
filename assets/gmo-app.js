@@ -65,15 +65,17 @@
         el('span', { class: 'gmo-brand-by', text: 'Ståhle Digital' })
       ),
       el('nav', { class: 'gmo-nav', 'aria-label': 'Huvudmeny' },
+        el('a', { href: '/timpris-hantverkare/', text: 'Timpris 2027' }),
+        el('a', { href: '/rot-avdrag/', text: 'ROT 2027' }),
+        el('a', { href: '/vanliga-fel-i-hantverkaroffert/', text: 'Offertfällor' }),
         el('a', { href: '/checklista-hantverkaroffert/', text: 'Checklista' }),
-        el('a', { href: '/sa-granskar-vi-priser/', text: 'Prismetod' }),
-        el('a', { href: '/faq/', text: 'Frågor & filmer' })
+        el('a', { href: '/faq/', text: 'Frågor' })
       )
     );
   }
 
   function buildTaskTabs() {
-    return el('nav', { class: 'gmo-tabs', id: 'gmo-tabs', 'aria-label': 'Välj vad du vill göra' },
+    var tabs = el('nav', { class: 'gmo-tabs', id: 'gmo-tabs', 'aria-label': 'Välj vad du vill göra' },
       el('a', { class: 'gmo-tab', href: '/', 'data-gmo-task': 'free', 'data-tab': 'free' },
         el('span', { class: 'gmo-tab-title', text: 'Granska 1 offert' }),
         el('span', { class: 'gmo-tab-badge', id: 'tab-badge-free', text: 'Gratis' })
@@ -81,12 +83,16 @@
       el('a', { class: 'gmo-tab', href: '/jamfor/', 'data-gmo-task': 'compare', 'data-tab': 'compare' },
         el('span', { class: 'gmo-tab-title', text: 'Jämför 2–4 offerter' }),
         el('span', { class: 'gmo-tab-badge', id: 'tab-badge-compare', text: '49 kr' })
-      ),
-      el('a', { class: 'gmo-tab', href: '/forkontroll/', 'data-gmo-task': 'check', 'data-tab': 'check' },
-        el('span', { class: 'gmo-tab-title', text: 'Kolla egen offert' }),
-        el('span', { class: 'gmo-tab-badge', id: 'tab-badge-check', text: '49 kr' })
       )
     );
+    if (G.ENTRY === 'check') {
+      tabs.classList.add('has-three');
+      tabs.appendChild(el('a', { class: 'gmo-tab', href: '/forkontroll/', 'data-gmo-task': 'check', 'data-tab': 'check' },
+        el('span', { class: 'gmo-tab-title', text: 'Kolla egen offert' }),
+        el('span', { class: 'gmo-tab-badge', id: 'tab-badge-check', text: '49 kr' })
+      ));
+    }
+    return tabs;
   }
 
   function skeleton() {
