@@ -622,6 +622,8 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 #app:not([data-task="free"]) .seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
 #app:not([data-task="free"]) label.t{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:var(--ink)}
 #app:not([data-task="free"]) .hint{font-size:14px;color:var(--ink2);margin:6px 0}
+#app:not([data-task="free"]) #task-root>.hint,#app:not([data-task="free"]) #task-root>p.hint,#app:not([data-task="free"]) .foot{color:var(--board-ink2)}
+#app:not([data-task="free"]) #task-root>.hint a,#app:not([data-task="free"]) .foot a{color:var(--board-ink)}
 #app:not([data-task="free"]) .err{background:var(--badsoft);border:1px solid var(--bad);border-radius:var(--radius);padding:10px 12px;margin:10px 0;font-size:15px}
 #app:not([data-task="free"]) .okbox{background:var(--oksoft);border:1px solid var(--ok);border-radius:var(--radius);padding:10px 12px;margin:10px 0}
 #app:not([data-task="free"]) .warnbox{background:var(--warnsoft);border:1px solid var(--warn);border-radius:var(--radius);padding:10px 12px;margin:10px 0}
